@@ -2,10 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { getActualites, urlFor } from "@/lib/sanity.queries";
+import JsonLd from "@/components/seo/JsonLd";
+import { breadcrumbJsonLd } from "@/lib/jsonld";
 
 export const metadata: Metadata = {
   title: "Nos actualités",
   description: "Découvrez les actualités et dernières constructions de terrasses en bois et pergolas d'Univers Terrasses Bois",
+  alternates: { canonical: "/actualites-bois" },
 };
 
 export const revalidate = 3600;
@@ -15,6 +18,7 @@ export default async function ActualitesPage() {
 
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd([{ name: "Accueil", path: "/" }, { name: "Actualités", path: "/actualites-bois" }])} />
       <div className="bg-beige pt-28 pb-14 text-center">
         <div className="label-upper text-brun text-[9px] mb-3">Blog</div>
         <h1 className="text-noir-bois">Actualités bois</h1>

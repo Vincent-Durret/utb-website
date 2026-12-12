@@ -1,15 +1,19 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import CtaSection from "@/components/home/CtaSection";
+import JsonLd from "@/components/seo/JsonLd";
+import { breadcrumbJsonLd } from "@/lib/jsonld";
 
 export const metadata: Metadata = {
   title: "Réalisation et installation de terrasses en bois",
   description: "Société de réalisation de terrasses en bois, spécialiste de la terrasse en bois sur pilotis, devis sous 48h",
+  alternates: { canonical: "/a-propos" },
 };
 
 export default function AProposPage() {
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd([{ name: "Accueil", path: "/" }, { name: "À propos", path: "/a-propos" }])} />
       <div className="bg-beige pt-28 pb-14 text-center">
         <div className="label-upper text-brun text-[9px] mb-3">Notre histoire</div>
         <h1 className="text-noir-bois">Au cœur de votre nature</h1>

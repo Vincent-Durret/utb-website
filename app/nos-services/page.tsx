@@ -2,11 +2,14 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import CtaSection from "@/components/home/CtaSection";
+import JsonLd from "@/components/seo/JsonLd";
+import { breadcrumbJsonLd } from "@/lib/jsonld";
 
 export const metadata: Metadata = {
   title: "Nos services : Terrasse bois, Pergolas et Abris de voiture",
   description:
     "Découvrez toutes nos options pour la construction de vos terrasses et pergolas en bois à Nice, Antibes et Cannes et toute la région",
+  alternates: { canonical: "/nos-services" },
 };
 
 const SERVICE_CARDS = [
@@ -45,6 +48,7 @@ const SERVICE_CARDS = [
 export default function NosServicesPage() {
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd([{ name: "Accueil", path: "/" }, { name: "Nos services", path: "/nos-services" }])} />
       {/* Header */}
       <div className="bg-beige pt-28 pb-14 text-center">
         <div className="label-upper text-brun text-[9px] mb-3">Ce que nous faisons</div>

@@ -1,14 +1,18 @@
 import type { Metadata } from "next";
 import ContactForm from "@/components/contact/ContactForm";
+import JsonLd from "@/components/seo/JsonLd";
+import { breadcrumbJsonLd } from "@/lib/jsonld";
 
 export const metadata: Metadata = {
   title: "Contactez nous pour vos projets",
   description: "Nous sommes à votre disposition pour construire vos terrasses en bois, vos pergolas et vos abris de voiture. Contactez-nous pour un devis.",
+  alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd([{ name: "Accueil", path: "/" }, { name: "Contact", path: "/contact" }])} />
       <div className="bg-beige pt-28 pb-14 text-center">
         <div className="label-upper text-brun text-[9px] mb-3">Parlons de votre projet</div>
         <h1 className="text-noir-bois">Contact</h1>

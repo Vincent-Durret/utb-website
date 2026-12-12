@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import HeroSection from "@/components/home/HeroSection";
 import StatsSection from "@/components/home/StatsSection";
 import UniversSection from "@/components/home/UniversSection";
@@ -9,7 +10,12 @@ import AvisSection from "@/components/home/AvisSection";
 import FaqSection from "@/components/home/FaqSection";
 import TrustSection from "@/components/home/TrustSection";
 import CtaSection from "@/components/home/CtaSection";
+import JsonLd from "@/components/seo/JsonLd";
+import { FAQS } from "@/components/home/faqs";
+import { faqJsonLd } from "@/lib/jsonld";
 import { getAvis, getRealisations, urlFor } from "@/lib/sanity.queries";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export const revalidate = 3600; // ISR — revalide toutes les heures
 
@@ -34,6 +40,7 @@ export default async function HomePage() {
 
   return (
     <>
+      <JsonLd data={faqJsonLd(FAQS)} />
       <HeroSection />
       <StatsSection />
       <UniversSection />

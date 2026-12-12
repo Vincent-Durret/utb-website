@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Image from "next/image";
+import JsonLd from "@/components/seo/JsonLd";
+import { breadcrumbJsonLd, serviceJsonLd } from "@/lib/jsonld";
 import CtaSection from "@/components/home/CtaSection";
 
 type TypeServiceData = {
@@ -93,7 +95,11 @@ export async function generateMetadata({
   const { slug } = await params;
   const service = TYPES_SERVICES[slug];
   if (!service) return {};
-  return { title: service.title, description: service.description };
+  return {
+    title: service.title,
+    description: service.description,
+    alternates: { canonical: `/types_services/${slug}` },
+  };
 }
 
 export default async function TypeServicePage({
@@ -107,6 +113,21 @@ export default async function TypeServicePage({
 
   return (
     <>
+      <JsonLd
+        data={[
+          breadcrumbJsonLd([
+            { name: "Accueil", path: "/" },
+            { name: "Nos services", path: "/nos-services" },
+            { name: service.title, path: `/types_services/${slug}` },
+          ]),
+          serviceJsonLd({
+            name: service.title,
+            description: service.description,
+            path: `/types_services/${slug}`,
+            image: service.hero,
+          }),
+        ]}
+      />
       {/* Hero */}
       <div className="relative h-80 md:h-[420px] bg-noir-bois">
         <Image

@@ -2,10 +2,13 @@ import type { Metadata } from "next";
 import { getRealisations, urlFor } from "@/lib/sanity.queries";
 import CtaSection from "@/components/home/CtaSection";
 import RealisationsGallery from "@/components/realisations/RealisationsGallery";
+import JsonLd from "@/components/seo/JsonLd";
+import { breadcrumbJsonLd } from "@/lib/jsonld";
 
 export const metadata: Metadata = {
   title: "Nos réalisations de terrasses, pergolas et abris de voiture",
   description: "Découvrez toutes nos réalisations de terrasses en bois et sur pilotis, de pergolas et d'abris de voiture dans les Alpes-Maritimes et le 83",
+  alternates: { canonical: "/realisations" },
 };
 
 export const revalidate = 3600;
@@ -27,6 +30,7 @@ export default async function RealisationsPage() {
 
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd([{ name: "Accueil", path: "/" }, { name: "Réalisations", path: "/realisations" }])} />
       <div className="bg-beige pt-28 pb-14 text-center">
         <div className="label-upper text-brun text-[9px] mb-3">Nos réalisations</div>
         <h1 className="text-noir-bois">Votre intérieur au grand air</h1>

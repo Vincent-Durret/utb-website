@@ -4,6 +4,7 @@ export const metadata: Metadata = {
   title: "Mentions légales",
   description: "Découvrez les mentions légales de Univers Terrasses Bois afin de vous renseigner sur notre entreprise de terrasses bois.",
   robots: { index: false },
+  alternates: { canonical: "/mentions-legales" },
 };
 
 export default function MentionsLegalesPage() {

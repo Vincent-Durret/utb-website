@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import JsonLd from "@/components/seo/JsonLd";
+import { breadcrumbJsonLd } from "@/lib/jsonld";
 import CtaSection from "@/components/home/CtaSection";
 
 const VILLES: Record<string, { name: string; dept: string }> = {
@@ -28,6 +30,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: `Terrasse bois ${ville.name} (${ville.dept})`,
     description: `Construction de terrasses en bois sur pilotis et pergolas à ${ville.name} (${ville.dept}). Univers Terrasses Bois — devis gratuit en 72h.`,
+    alternates: { canonical: `/villes/${slug}` },
   };
 }
 
@@ -38,6 +41,12 @@ export default async function VillePage({ params }: { params: Promise<{ slug: st
 
   return (
     <>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Accueil", path: "/" },
+          { name: `Terrasse bois ${ville.name}`, path: `/villes/${slug}` },
+        ])}
+      />
       <div className="bg-beige pt-28 pb-14 text-center">
         <div className="label-upper text-brun text-[9px] mb-3">Intervention locale</div>
         <h1 className="text-noir-bois">

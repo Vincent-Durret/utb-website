@@ -13,7 +13,6 @@ export default function Footer() {
               alt="Univers Terrasses Bois"
               width={200}
               height={88}
-              unoptimized
               className="h-14 w-auto mb-4"
             />
             <p className="text-white/50 text-sm leading-relaxed">

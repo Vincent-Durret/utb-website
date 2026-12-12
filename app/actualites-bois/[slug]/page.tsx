@@ -4,6 +4,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getActualite, getActualites, urlFor } from "@/lib/sanity.queries";
 import { PortableText } from "next-sanity";
+import JsonLd from "@/components/seo/JsonLd";
+import { articleJsonLd, breadcrumbJsonLd } from "@/lib/jsonld";
 
 export const revalidate = 3600;
 
@@ -19,6 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: article.title,
     description: article.excerpt,
+    alternates: { canonical: `/actualites-bois/${slug}` },
   };
 }
 
@@ -29,6 +32,24 @@ export default async function ActualitePage({ params }: { params: Promise<{ slug
 
   return (
     <>
+      <JsonLd
+        data={[
+          breadcrumbJsonLd([
+            { name: "Accueil", path: "/" },
+            { name: "Actualités", path: "/actualites-bois" },
+            { name: article.title, path: `/actualites-bois/${slug}` },
+          ]),
+          articleJsonLd({
+            title: article.title,
+            description: article.excerpt,
+            path: `/actualites-bois/${slug}`,
+            datePublished: article.publishedAt,
+            image: article.coverImage
+              ? urlFor(article.coverImage.asset).width(1200).height(630).url()
+              : undefined,
+          }),
+        ]}
+      />
       <div className="bg-beige pt-28 pb-10 text-center">
         <Link href="/actualites-bois" className="label-upper text-brun text-[9px] hover:text-dore transition-colors mb-4 inline-block">
           ← Toutes les actualités

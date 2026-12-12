@@ -5,6 +5,8 @@ import "./globals.css";
 import "./tarteaucitron-utb.css";
 import Nav from "@/components/layout/Nav";
 import Footer from "@/components/layout/Footer";
+import JsonLd from "@/components/seo/JsonLd";
+import { siteJsonLd } from "@/lib/jsonld";
 import CookieConsent from "@/components/CookieConsent";
 
 const inter = Inter({
@@ -46,6 +48,7 @@ export default function RootLayout({
         <a href="#main-content" className="skip-link">
           Aller au contenu principal
         </a>
+        <JsonLd data={siteJsonLd()} />
         <CookieConsent />
         <Nav />
         <main id="main-content" className="flex-1">{children}</main>
