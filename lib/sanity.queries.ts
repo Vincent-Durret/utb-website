@@ -98,3 +98,52 @@ export async function getAvis(): Promise<Avis[]> {
     }`
   );
 }
+
+// ── Pages à contenu fixe : services, guides, villes ──────────────────────────
+
+export type PageImage = { asset: SanityImageSource; alt?: string };
+
+export type ContentPage = {
+  title: string;
+  h1: string;
+  description: string;
+  intro: string[];
+  hero: PageImage;
+  gallery: PageImage[];
+};
+
+export type VilleDoc = {
+  name: string;
+  dept: string;
+  seoDescription: string;
+  intro: string[];
+  photos: PageImage[];
+};
+
+const CONTENT_PAGE_PROJECTION = `{
+  title, h1, description, intro,
+  "hero": hero{asset, alt},
+  "gallery": coalesce(gallery[]{asset, alt}, [])
+}`;
+
+async function getContentPage(type: "service" | "guide", slug: string): Promise<ContentPage | null> {
+  if (!isSanityConfigured) return null;
+  return sanityClient.fetch(
+    `*[_type == $type && slug == $slug][0] ${CONTENT_PAGE_PROJECTION}`,
+    { type, slug }
+  );
+}
+
+export const getService = (slug: string) => getContentPage("service", slug);
+export const getGuide = (slug: string) => getContentPage("guide", slug);
+
+export async function getVille(slug: string): Promise<VilleDoc | null> {
+  if (!isSanityConfigured) return null;
+  return sanityClient.fetch(
+    `*[_type == "ville" && slug == $slug][0] {
+      name, dept, seoDescription, intro,
+      "photos": coalesce(photos[]{asset, alt}, [])
+    }`,
+    { slug }
+  );
+}

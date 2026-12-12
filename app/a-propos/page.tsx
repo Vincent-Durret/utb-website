@@ -47,7 +47,7 @@ export default function AProposPage() {
           <div className="relative aspect-[4/3]">
             <div className="absolute inset-0 bg-gradient-to-br from-beige-card to-brun/20" />
             <Image
-              src="/images/a-propos/logo-grave-1.jpg"
+              src="/images/realisations/imgi_4_constructeur-contour-piscine-terrasse-bois-mougin-nice-valbonne.jpg"
               alt="Expertise"
               fill
               className="object-cover"

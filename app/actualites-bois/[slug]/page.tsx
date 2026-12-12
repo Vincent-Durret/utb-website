@@ -64,24 +64,45 @@ export default async function ActualitePage({ params }: { params: Promise<{ slug
       </div>
 
       {article.coverImage && (
-        <div className="relative h-72 md:h-[480px] overflow-hidden">
+        <div className="relative h-72 md:h-[480px] overflow-hidden max-w-[1440px] mx-auto">
           <Image
-            src={urlFor(article.coverImage.asset).width(1200).height(480).url()}
+            src={urlFor(article.coverImage.asset).width(1440).height(480).url()}
             alt={article.coverImage.alt ?? article.title}
             fill
             className="object-cover"
             priority
-            sizes="100vw"
+            sizes="(min-width: 1440px) 1440px, 100vw"
           />
         </div>
       )}
 
       <article className="bg-creme py-14">
-        <div className="max-w-6xl mx-auto px-6 prose prose-neutral prose-headings:font-serif prose-headings:text-noir-bois prose-p:text-muted prose-p:text-texte">
+        <div className="max-w-[1440px] mx-auto px-6 md:px-12">
           {article.body && (
             <PortableText
               value={article.body as Parameters<typeof PortableText>[0]["value"]}
               components={{
+                block: {
+                  normal: ({ children }) => <p className="text-muted mb-6">{children}</p>,
+                  h2: ({ children }) => <h2 className="text-noir-bois mt-12 mb-4">{children}</h2>,
+                  h3: ({ children }) => <h3 className="text-noir-bois mt-10 mb-3">{children}</h3>,
+                  h4: ({ children }) => <h4 className="text-noir-bois mt-8 mb-3">{children}</h4>,
+                  blockquote: ({ children }) => (
+                    <blockquote className="border-l-2 border-dore pl-5 italic text-muted mb-6">{children}</blockquote>
+                  ),
+                },
+                list: {
+                  bullet: ({ children }) => <ul className="list-disc pl-6 mb-6 space-y-2 text-muted">{children}</ul>,
+                  number: ({ children }) => <ol className="list-decimal pl-6 mb-6 space-y-2 text-muted">{children}</ol>,
+                },
+                marks: {
+                  strong: ({ children }) => <strong className="font-semibold text-noir-bois">{children}</strong>,
+                  link: ({ children, value }) => (
+                    <a href={value?.href} className="text-brun underline hover:text-dore transition-colors">
+                      {children}
+                    </a>
+                  ),
+                },
                 types: {
                   image: ({ value }) => {
                     if (!value?.asset) return null;

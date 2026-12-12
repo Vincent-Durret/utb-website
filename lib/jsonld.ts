@@ -19,7 +19,8 @@ export function siteJsonLd() {
       email: SITE_EMAIL,
       address: {
         "@type": "PostalAddress",
-        addressLocality: "Sophia Antipolis",
+        streetAddress: "1503 Route des Dolines",
+        addressLocality: "Valbonne",
         postalCode: "06560",
         addressCountry: "FR",
       },
@@ -79,7 +80,7 @@ export function serviceJsonLd(s: { name: string; description: string; path: stri
     name: s.name,
     description: s.description,
     url: abs(s.path),
-    ...(s.image ? { image: abs(s.image) } : {}),
+    ...(s.image ? { image: s.image } : {}),
     provider: { "@id": ORG_ID },
     areaServed: ["Alpes-Maritimes", "Var", "Monaco"],
   };

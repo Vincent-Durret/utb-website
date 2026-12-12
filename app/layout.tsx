@@ -3,11 +3,9 @@ import { Inter } from "next/font/google";
 import { Playfair_Display } from "next/font/google";
 import "./globals.css";
 import "./tarteaucitron-utb.css";
-import Nav from "@/components/layout/Nav";
-import Footer from "@/components/layout/Footer";
 import JsonLd from "@/components/seo/JsonLd";
 import { siteJsonLd } from "@/lib/jsonld";
-import CookieConsent from "@/components/CookieConsent";
+import SiteChrome from "@/components/layout/SiteChrome";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -45,14 +43,8 @@ export default function RootLayout({
   return (
     <html lang="fr" className={`${inter.variable} ${playfair.variable} h-full`} data-scroll-behavior="smooth">
       <body className="min-h-full flex flex-col bg-creme text-noir-bois antialiased">
-        <a href="#main-content" className="skip-link">
-          Aller au contenu principal
-        </a>
         <JsonLd data={siteJsonLd()} />
-        <CookieConsent />
-        <Nav />
-        <main id="main-content" className="flex-1">{children}</main>
-        <Footer />
+        <SiteChrome>{children}</SiteChrome>
       </body>
     </html>
   );
