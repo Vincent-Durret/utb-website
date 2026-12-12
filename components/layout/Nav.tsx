@@ -85,7 +85,7 @@ export default function Nav() {
         </Link>
 
         {/* Desktop menu */}
-        <div className="hidden md:flex items-center gap-8" role="menubar">
+        <div className="hidden lg:flex items-center gap-8" role="menubar">
           {/* Services dropdown */}
           <div className="relative" ref={dropdownRef}>
             <button
@@ -145,12 +145,12 @@ export default function Nav() {
             Actualités
           </Link>
           <Link href="/a-propos" className="label-upper font-bold text-[#635454] hover:text-brun cursor-pointer transition-colors">
-            À propos
+            Qui sommes-nous
           </Link>
 
           <Link
             href="/contact"
-            className="bg-dore text-noir-bois font-bold label-upper px-5 py-2.5 hover:bg-creme transition-colors"
+            className="btn btn-primary btn-sm"
           >
             Devis gratuit
           </Link>
@@ -158,7 +158,7 @@ export default function Nav() {
 
         {/* Mobile burger */}
         <button
-          className="md:hidden flex flex-col gap-1.5 p-2"
+          className="lg:hidden flex flex-col gap-1.5 p-2"
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-label={mobileOpen ? "Fermer le menu" : "Ouvrir le menu"}
           aria-expanded={mobileOpen}
@@ -174,7 +174,7 @@ export default function Nav() {
       {mobileOpen && (
         <div
           id="mobile-menu"
-          className="md:hidden bg-creme border-t border-beige-card px-6 py-4 flex flex-col gap-4"
+          className="lg:hidden bg-creme border-t border-beige-card px-6 py-4 flex flex-col gap-4"
           role="navigation"
           aria-label="Menu mobile"
         >
@@ -188,8 +188,8 @@ export default function Nav() {
           </div>
           <Link href="/realisations" className="label-upper text-noir-bois hover:text-brun">Réalisations</Link>
           <Link href="/actualites-bois" className="label-upper text-noir-bois hover:text-brun">Actualités</Link>
-          <Link href="/a-propos" className="label-upper text-noir-bois hover:text-brun">À propos</Link>
-          <Link href="/contact" className="bg-brun text-creme label-upper px-5 py-3 text-center">
+          <Link href="/a-propos" className="label-upper text-noir-bois hover:text-brun">Qui sommes-nous</Link>
+          <Link href="/contact" className="btn btn-primary">
             Devis gratuit
           </Link>
         </div>

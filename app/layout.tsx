@@ -6,6 +6,7 @@ import "./tarteaucitron-utb.css";
 import JsonLd from "@/components/seo/JsonLd";
 import { siteJsonLd } from "@/lib/jsonld";
 import SiteChrome from "@/components/layout/SiteChrome";
+import CookieConsent from "@/components/CookieConsent";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -44,6 +45,7 @@ export default function RootLayout({
     <html lang="fr" className={`${inter.variable} ${playfair.variable} h-full`} data-scroll-behavior="smooth">
       <body className="min-h-full flex flex-col bg-creme text-noir-bois antialiased">
         <JsonLd data={siteJsonLd()} />
+        <CookieConsent />
         <SiteChrome>{children}</SiteChrome>
       </body>
     </html>

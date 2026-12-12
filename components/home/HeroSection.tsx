@@ -110,13 +110,13 @@ export default function HeroSection() {
         <div ref={ctasRef} className="flex flex-col sm:flex-row gap-4 justify-center">
           <Link
             href="/realisations"
-            className="border border- bg-[#fff] text-noir-bois  font-semibold label-upper px-8 py-3.5 hover:bg-dore hover:text-noir-bois transition-colors transition-bg"
+            className="btn btn-outline-light"
           >
             Nos réalisations
           </Link>
           <Link
             href="/contact"
-            className="bg-dore text-noir-bois label-upper px-8 py-3.5 font-semibold hover:bg-creme transition-colors"
+            className="btn btn-primary"
           >
             Devis gratuit
           </Link>

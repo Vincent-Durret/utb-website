@@ -85,6 +85,77 @@
   }
 }
 
+/* Boutons : une base commune (btn) + une variante de couleur.
+   Survol : fond sombre et texte blanc (sauf btn-outline-gold, sur fond noir). */
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1rem 2.25rem;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  line-height: 1.2;
+  text-align: center;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  &:hover {
+    box-shadow: 0 6px 18px rgba(44, 44, 44, 0.18);
+  }
+}
+
+@utility btn-sm {
+  padding: 0.7rem 1.4rem;
+}
+
+/* Doré : bouton principal */
+@utility btn-primary {
+  background-color: var(--color-dore);
+  border-color: var(--color-dore);
+  color: var(--color-noir-bois);
+  &:hover {
+    background-color: var(--color-noir-bois);
+    border-color: var(--color-noir-bois);
+    color: #fff;
+  }
+}
+
+/* Contour sombre : sur fond clair */
+@utility btn-outline {
+  border-color: var(--color-noir-bois);
+  color: var(--color-noir-bois);
+  &:hover {
+    background-color: var(--color-noir-bois);
+    color: #fff;
+  }
+}
+
+/* Contour blanc : sur photo ou fond noir */
+@utility btn-outline-light {
+  border-color: #fff;
+  color: #fff;
+  &:hover {
+    background-color: var(--color-noir-bois);
+    border-color: var(--color-noir-bois);
+    color: #fff;
+  }
+}
+
+/* Contour doré : sur fond noir */
+@utility btn-outline-gold {
+  border-color: var(--color-dore);
+  color: var(--color-dore);
+  &:hover {
+    background-color: var(--color-dore);
+    color: var(--color-noir-bois);
+  }
+}
+
 @layer utilities {
   .label-upper {
     font-size: 0.8rem;

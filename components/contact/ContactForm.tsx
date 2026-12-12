@@ -116,7 +116,7 @@ export default function ContactForm() {
 
         <button
           type="submit"
-          className="w-full bg-brun text-creme label-upper py-4 hover:bg-brun-dark transition-colors"
+          className="btn btn-primary w-full"
         >
           Envoyer ma demande de devis →
         </button>

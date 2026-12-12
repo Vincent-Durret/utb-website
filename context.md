@@ -95,13 +95,13 @@
 ### ✅ Pages SEO villes (12) — template dynamique
 - [x] `/villes/nice`
 - [x] `/villes/antibes`
-- [x] `/villes/terrasses-bois-cannes`
-- [x] `/villes/terrasses-bois-grasse`
-- [x] `/villes/terrasses-bois-mandelieu`
-- [x] `/villes/terrasses-bois-monaco`
-- [x] `/villes/terrasses-bois-mougins`
-- [x] `/villes/terrasses-bois-pegomas`
-- [x] `/villes/terrasses-bois-vence`
+- [x] `/villes/cannes`
+- [x] `/villes/grasse`
+- [x] `/villes/mandelieu`
+- [x] `/villes/monaco`
+- [x] `/villes/mougins`
+- [x] `/villes/pegomas`
+- [x] `/villes/vence`
 - [x] `/villes/fayence`
 - [x] `/villes/frejus`
 - [x] `/villes/la-gaude`

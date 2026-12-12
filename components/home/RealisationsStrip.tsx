@@ -214,7 +214,7 @@ export default function RealisationsStrip({ realisations }: Props) {
         <div className="text-center mt-10">
           <Link
             href="/realisations"
-            className="inline-block border border-dore text-dore label-upper px-8 py-3 hover:bg-dore hover:text-noir-bois transition-colors"
+            className="btn btn-outline-gold"
           >
             Toutes nos réalisations →
           </Link>

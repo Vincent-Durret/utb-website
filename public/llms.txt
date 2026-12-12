@@ -28,12 +28,12 @@ Site : https://www.universterrassesbois.fr
 
 ## Zones d'intervention
 
-- Alpes-Maritimes (06) : [Nice](https://www.universterrassesbois.fr/villes/nice), [Antibes](https://www.universterrassesbois.fr/villes/antibes), [Cannes](https://www.universterrassesbois.fr/villes/terrasses-bois-cannes), [Grasse](https://www.universterrassesbois.fr/villes/terrasses-bois-grasse), [Mandelieu-la-Napoule](https://www.universterrassesbois.fr/villes/terrasses-bois-mandelieu), [Mougins](https://www.universterrassesbois.fr/villes/terrasses-bois-mougins), [Pégomas](https://www.universterrassesbois.fr/villes/terrasses-bois-pegomas), [Vence](https://www.universterrassesbois.fr/villes/terrasses-bois-vence), [La Gaude](https://www.universterrassesbois.fr/villes/la-gaude)
+- Alpes-Maritimes (06) : [Nice](https://www.universterrassesbois.fr/villes/nice), [Antibes](https://www.universterrassesbois.fr/villes/antibes), [Cannes](https://www.universterrassesbois.fr/villes/cannes), [Grasse](https://www.universterrassesbois.fr/villes/grasse), [Mandelieu-la-Napoule](https://www.universterrassesbois.fr/villes/mandelieu), [Mougins](https://www.universterrassesbois.fr/villes/mougins), [Pégomas](https://www.universterrassesbois.fr/villes/pegomas), [Vence](https://www.universterrassesbois.fr/villes/vence), [La Gaude](https://www.universterrassesbois.fr/villes/la-gaude)
 - Var (83) : [Fayence](https://www.universterrassesbois.fr/villes/fayence), [Fréjus](https://www.universterrassesbois.fr/villes/frejus)
-- Monaco : [Monaco](https://www.universterrassesbois.fr/villes/terrasses-bois-monaco)
+- Monaco : [Monaco](https://www.universterrassesbois.fr/villes/monaco)
 
 ## Entreprise
 
-- [À propos](https://www.universterrassesbois.fr/a-propos)
+- [Qui sommes-nous](https://www.universterrassesbois.fr/a-propos)
 - [Contact et demande de devis](https://www.universterrassesbois.fr/contact)
 - [Mentions légales](https://www.universterrassesbois.fr/mentions-legales)

@@ -26,6 +26,13 @@ const ARTICLE_RENAMED: Record<string, string> = {
     "les-tendances-en-matiere-de-design-d-espaces-exterieurs-en-bois-decouvrez-les-dernieres-inspirations",
 };
 
+// Anciens slugs des villes (préfixe "terrasses-bois-") → slugs harmonisés.
+const villeRedirects = ["cannes", "grasse", "mandelieu", "monaco", "mougins", "pegomas", "vence"].map((v) => ({
+  source: `/villes/terrasses-bois-${v}`,
+  destination: `/villes/${v}`,
+  permanent: true,
+}));
+
 const articleRedirects = [
   ...ARTICLE_SAME_SLUG.map((slug) => ({ source: `/${slug}`, destination: `/actualites-bois/${slug}` })),
   ...Object.entries(ARTICLE_RENAMED).map(([old, slug]) => ({
@@ -51,6 +58,7 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       ...articleRedirects,
+      ...villeRedirects,
       { source: "/devis", destination: "/contact", permanent: true },
       { source: "/formulaire-nous-recrutons", destination: "/contact", permanent: true },
       { source: "/politique-de-confidentialite", destination: "/mentions-legales", permanent: true },

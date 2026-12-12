@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function AProposPage() {
   return (
     <>
-      <JsonLd data={breadcrumbJsonLd([{ name: "Accueil", path: "/" }, { name: "À propos", path: "/a-propos" }])} />
+      <JsonLd data={breadcrumbJsonLd([{ name: "Accueil", path: "/" }, { name: "Qui sommes-nous", path: "/a-propos" }])} />
       <div className="bg-beige pt-28 pb-14 text-center">
         <div className="label-upper text-brun text-[9px] mb-3">Notre histoire</div>
         <h1 className="text-noir-bois">Au cœur de votre nature</h1>
@@ -81,7 +81,7 @@ export default function AProposPage() {
             ].map((avantage) => (
               <div key={avantage} className="flex items-center gap-2 py-2">
                 <span className="text-dore mt-0.5 flex-shrink-0">✓</span>
-                <span className="text-noir-bois text-sm">{avantage}</span>
+                <span className="text-noir-bois text-texte">{avantage}</span>
               </div>
             ))}
           </div>
@@ -104,7 +104,7 @@ export default function AProposPage() {
             Nous nous déplaçons au-delà ponctuellement sur demande.
           </p>
           <div className="bg-beige border border-beige-card p-6 inline-block">
-            <p className="text-muted text-sm leading-relaxed">
+            <p className="text-muted text-texte leading-relaxed">
               Couverture en <strong className="text-dore">Responsabilité Civile</strong> et{" "}
               <strong className="text-dore">Responsabilité Civile Décennale</strong> auprès des
               Mutuelles du Mans (MMA). Garantie 10 ans sur tous nos ouvrages.

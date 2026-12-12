@@ -124,8 +124,8 @@ export default function ProcessSection() {
         </div>
 
         {/* Assurance note */}
-        <div className="mt-14 bg-beige border border-beige-card p-6 text-center max-w-2xl mx-auto">
-          <p className="text-muted text-xs leading-relaxed">
+        <div className="mt-14 bg-beige border border-beige-card p-6 text-center max-w-3xl mx-auto">
+          <p className="text-muted text-texte leading-relaxed">
             Nos ouvrages résistent au temps qui passe. Notre activité est couverte en
             <strong className="text-dore"> Responsabilité Civile</strong> et{" "}
             <strong className="text-dore">Responsabilité Civile Décennale</strong> auprès des

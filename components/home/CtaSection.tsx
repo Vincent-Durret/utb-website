@@ -51,13 +51,13 @@ export default function CtaSection() {
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <Link
             href="/contact"
-            className="bg-dore text-noir-bois label-upper px-10 py-4 font-semibold hover:bg-creme transition-colors"
+            className="btn btn-primary"
           >
             Nous contacter →
           </Link>
           <a
             href="tel:+33755625251"
-            className="border border-dore text-dore label-upper px-10 py-4 hover:bg-dore hover:text-noir-bois transition-colors"
+            className="btn btn-outline-gold"
           >
             07 55 62 52 51
           </a>

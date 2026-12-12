@@ -43,12 +43,12 @@ export default function Footer() {
 
           {/* Liens */}
           <div>
-            <div className="label-upper text-dore text-[9px] mb-4">Liens</div>
+            <div className="label-upper text-dore text-[9px] mb-4">À propos</div>
             <ul className="space-y-2">
               {[
                 { label: "Réalisations", href: "/realisations" },
                 { label: "Actualités", href: "/actualites-bois" },
-                { label: "À propos", href: "/a-propos" },
+                { label: "Qui sommes-nous", href: "/a-propos" },
                 { label: "Contact", href: "/contact" },
                 { label: "Mentions légales", href: "/mentions-legales" },
               ].map((l) => (

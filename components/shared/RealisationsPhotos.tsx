@@ -31,7 +31,7 @@ export default function RealisationsPhotos({ photos }: { photos: Photo[] }) {
         <div className="text-center mt-10">
           <Link
             href="/realisations"
-            className="inline-block bg-brun text-creme label-upper px-8 py-4 hover:bg-dore transition-colors"
+            className="btn btn-primary"
           >
             Voir toutes nos réalisations
           </Link>
