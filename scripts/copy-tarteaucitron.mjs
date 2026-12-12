@@ -13,5 +13,5 @@ if (!existsSync(src)) {
 
 rmSync(dest, { recursive: true, force: true });
 mkdirSync(dest, { recursive: true });
-cpSync(src, dest, { recursive: true });
+cpSync(src, dest, { recursive: true, dereference: true });
 console.log("[copy-tarteaucitron] Fichiers copiés vers public/tarteaucitron");
