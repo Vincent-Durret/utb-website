@@ -100,7 +100,9 @@ async function chrome() {
     const xd = /<link[^>]*rel="alternate"[^>]*hrefLang="x-default"/i.test(r.body);
     check(`${path} : hreflang it et x-default`, it && xd);
   }
-  check("/en : bannière cookies en anglais", /tarteaucitronForceLanguage\s*=\s*\\?"en/.test(en.body));
+  // La langue de tarteaucitron est réglée dans le navigateur (CookieConsent, onReady) : on vérifie ici
+  // que le script est chargé et que le composant reçoit la langue ; le rendu se vérifie dans le navigateur.
+  check("/en : bannière cookies (script + langue en)", en.body.includes("/tarteaucitron/tarteaucitron.js") && /\\"lang\\":\\"en\\"/.test(en.body));
   check("/en : <html lang> et og:locale en_GB", htmlLang(en.body) === "en" && en.body.includes('content="en_GB"'));
 }
 
@@ -230,6 +232,15 @@ async function translations() {
 
 // ── Tâche 8 : référencement multilingue ──────────────────────────────────────
 async function seo() {
+  // Sélecteur de langue en chargement direct (le chemin interne des pages FR est /fr/…)
+  for (const [page, want] of [["/a-propos", { fr: "/a-propos", en: "/en/a-propos", it: "/it/a-propos" }], ["/it/contact", { fr: "/contact", en: "/en/contact", it: "/it/contact" }], ["/", { fr: "/", en: "/en", it: "/it" }]]) {
+    const body = (await get(page)).body;
+    for (const [l, href] of Object.entries(want)) {
+      const got = body.match(new RegExp(`href="([^"]*)" hrefLang="${l}"`))?.[1];
+      check(`${page} : sélecteur ${l.toUpperCase()} → ${href}`, got === href, String(got));
+    }
+  }
+
   const xml = (await get("/sitemap.xml")).body;
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
   const fr = locs.filter((p) => !/^\/(en|it)(\/|$)/.test(p));

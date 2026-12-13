@@ -20,7 +20,8 @@ export function localePath(lang: Locale, path: string): string {
 /** Sépare la langue du reste du chemin : "/it/villes/nice" → { lang: "it", path: "/villes/nice" }. */
 export function splitLocale(pathname: string): { lang: Locale; path: string } {
   const [, first, ...rest] = pathname.split("/");
-  if (first && first !== DEFAULT_LOCALE && hasLocale(first)) {
+  // "/fr/…" arrive aussi ici : c'est le chemin interne des pages françaises (réécrites par proxy.ts).
+  if (first && hasLocale(first)) {
     return { lang: first, path: `/${rest.join("/")}` };
   }
   return { lang: DEFAULT_LOCALE, path: pathname || "/" };

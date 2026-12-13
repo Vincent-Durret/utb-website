@@ -1,11 +1,11 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useI18n } from "@/components/i18n/I18nProvider";
 import { LOCALES, localePath, splitLocale } from "@/lib/i18n";
 
 // FR · EN · IT : garde la page en cours en changeant seulement la langue.
+// Lien <a> (rechargement complet) : la langue du bandeau cookies et de <html> repart de zéro.
 export default function LangSwitcher({ className = "" }: { className?: string }) {
   const { lang, t } = useI18n();
   const { path } = splitLocale(usePathname() || "/");
@@ -15,7 +15,7 @@ export default function LangSwitcher({ className = "" }: { className?: string })
       {LOCALES.map((l, i) => (
         <li key={l} className="flex items-center gap-1">
           {i > 0 && <span aria-hidden="true" className="text-beige-card">·</span>}
-          <Link
+          <a
             href={localePath(l, path)}
             hrefLang={l}
             lang={l}
@@ -26,7 +26,7 @@ export default function LangSwitcher({ className = "" }: { className?: string })
             }`}
           >
             {l.toUpperCase()}
-          </Link>
+          </a>
         </li>
       ))}
     </ul>
