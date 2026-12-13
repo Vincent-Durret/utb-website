@@ -19,7 +19,7 @@ export default function CookieConsent() {
         {`
           window.tarteaucitronForceLanguage = "fr";
           tarteaucitron.init({
-            privacyUrl: "/mentions-legales",
+            privacyUrl: "/politique-de-confidentialite",
             bodyPosition: "bottom",
             hashtag: "#tarteaucitron",
             cookieName: "tarteaucitron",
@@ -41,7 +41,7 @@ export default function CookieConsent() {
             moreInfoLink: true,
             useExternalCss: false,
             useExternalJs: false,
-            readmoreLink: "/mentions-legales",
+            readmoreLink: "/politique-de-confidentialite",
             mandatory: true,
             mandatoryCta: true,
             googleConsentMode: true,

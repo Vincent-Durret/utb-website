@@ -9,7 +9,7 @@ export default function Footer() {
           {/* Brand */}
           <div className="md:col-span-1">
             <Image
-              src="/images/logo/logo-utb.png"
+              src="/images/logo/logo-footer-white.png"
               alt="Univers Terrasses Bois"
               width={200}
               height={88}
@@ -51,6 +51,7 @@ export default function Footer() {
                 { label: "Qui sommes-nous", href: "/a-propos" },
                 { label: "Contact", href: "/contact" },
                 { label: "Mentions légales", href: "/mentions-legales" },
+                { label: "Politique de confidentialité", href: "/politique-de-confidentialite" },
               ].map((l) => (
                 <li key={l.href}>
                   <Link href={l.href} className="text-sm text-white/60 hover:text-dore transition-colors">

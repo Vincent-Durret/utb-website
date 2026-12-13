@@ -61,7 +61,6 @@ const nextConfig: NextConfig = {
       ...villeRedirects,
       { source: "/devis", destination: "/contact", permanent: true },
       { source: "/formulaire-nous-recrutons", destination: "/contact", permanent: true },
-      { source: "/politique-de-confidentialite", destination: "/mentions-legales", permanent: true },
       { source: "/sitemap.html", destination: "/", permanent: true },
       {
         source: "/contactez-nous",

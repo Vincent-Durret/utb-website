@@ -36,4 +36,5 @@ Site : https://www.universterrassesbois.fr
 
 - [Qui sommes-nous](https://www.universterrassesbois.fr/a-propos)
 - [Contact et demande de devis](https://www.universterrassesbois.fr/contact)
+- [Politique de confidentialité](https://www.universterrassesbois.fr/politique-de-confidentialite)
 - [Mentions légales](https://www.universterrassesbois.fr/mentions-legales)

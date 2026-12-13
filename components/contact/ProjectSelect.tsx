@@ -1,15 +1,9 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
+import { PROJECT_OPTIONS } from "@/lib/contact";
 
-const OPTIONS = [
-  { value: "terrasse-bois", label: "Terrasse en bois" },
-  { value: "sur-pilotis", label: "Terrasse sur pilotis" },
-  { value: "pergola", label: "Pergola / Abri voiture" },
-  { value: "piscine", label: "Terrasse piscine" },
-  { value: "amenagement", label: "Aménagement extérieur" },
-  { value: "autre", label: "Autre" },
-];
+const OPTIONS = PROJECT_OPTIONS;
 
 const fieldClass =
   "w-full border border-beige-card bg-white px-4 py-3 text-noir-bois focus:outline-none focus:border-dore transition-colors";

@@ -3,7 +3,7 @@ import { getActualites } from "@/lib/sanity.queries";
 import { abs } from "@/lib/site";
 import { GUIDE_SLUGS, SERVICE_SLUGS, VILLE_SLUGS } from "@/lib/slugs";
 
-const STATIC = ["/", "/nos-services", "/realisations", "/actualites-bois", "/a-propos", "/contact"];
+const STATIC = ["/", "/nos-services", "/realisations", "/actualites-bois", "/a-propos", "/contact", "/politique-de-confidentialite"];
 
 export const revalidate = 3600;
 

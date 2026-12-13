@@ -52,8 +52,12 @@ export default function MentionsLegalesPage() {
           <h2 className="mb-4">Politique de confidentialité</h2>
           <p className="mb-6">
             Les données personnelles collectées via le formulaire de contact sont utilisées uniquement
-            pour répondre à vos demandes. Conformément au RGPD, vous disposez d&apos;un droit d&apos;accès,
-            de rectification et de suppression de vos données.
+            pour répondre à vos demandes. Pour le détail (finalités, durée de conservation, destinataires,
+            exercice de vos droits), consultez notre{" "}
+            <a href="/politique-de-confidentialite" className="text-brun underline">
+              politique de confidentialité
+            </a>
+            .
           </p>
         </div>
       </div>
