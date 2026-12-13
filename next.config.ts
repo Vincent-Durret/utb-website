@@ -42,6 +42,8 @@ const articleRedirects = [
 ].map((r) => ({ ...r, permanent: true }));
 
 const nextConfig: NextConfig = {
+  // 404 globale : le site a deux layouts racines (app/[lang] et app/studio).
+  experimental: { globalNotFound: true },
   images: {
     minimumCacheTTL: 2678400, // 31 jours
     remotePatterns: [

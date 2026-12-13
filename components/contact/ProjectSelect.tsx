@@ -1,9 +1,8 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
-import { PROJECT_OPTIONS } from "@/lib/contact";
-
-const OPTIONS = PROJECT_OPTIONS;
+import { PROJECT_VALUES } from "@/lib/contact";
+import { useI18n } from "@/components/i18n/I18nProvider";
 
 const fieldClass =
   "w-full border border-beige-card bg-white px-4 py-3 text-noir-bois focus:outline-none focus:border-dore transition-colors";
@@ -15,6 +14,8 @@ export default function ProjectSelect() {
   const rootRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const listId = useId();
+  const { t } = useI18n();
+  const OPTIONS = PROJECT_VALUES.map((value) => ({ value, label: t.form.projectOptions[value] }));
   const selected = OPTIONS.find((option) => option.value === value);
 
   useEffect(() => {
@@ -99,7 +100,7 @@ export default function ProjectSelect() {
           selected ? "" : "text-noir-bois/50"
         }`}
       >
-        <span>{selected?.label ?? "Sélectionnez…"}</span>
+        <span>{selected?.label ?? t.form.projectPlaceholder}</span>
         <span
           aria-hidden="true"
           className={`h-1.5 w-1.5 shrink-0 border-b border-r border-current transition-transform ${
@@ -112,7 +113,7 @@ export default function ProjectSelect() {
         <ul
           id={listId}
           role="listbox"
-          aria-label="Type de projet"
+          aria-label={t.form.project}
           tabIndex={-1}
           onKeyDown={onListKeyDown}
           className="absolute z-20 mt-1 w-full border border-beige-card bg-white py-1 shadow-lg"

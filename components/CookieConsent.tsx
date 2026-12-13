@@ -1,4 +1,5 @@
 import Script from "next/script";
+import { localePath, type Locale } from "@/lib/i18n";
 
 /**
  * Bannière cookies RGPD via tarteaucitron.js
@@ -8,7 +9,8 @@ import Script from "next/script";
  *   tarteaucitron.user.gtagUa = "G-XXXXXXXX";
  *   (tarteaucitron.job = tarteaucitron.job || []).push("gtag");
  */
-export default function CookieConsent() {
+export default function CookieConsent({ lang }: { lang: Locale }) {
+  const privacy = localePath(lang, "/politique-de-confidentialite");
   return (
     <>
       <Script
@@ -17,9 +19,9 @@ export default function CookieConsent() {
       />
       <Script id="tarteaucitron-init" strategy="afterInteractive">
         {`
-          window.tarteaucitronForceLanguage = "fr";
+          window.tarteaucitronForceLanguage = "${lang}";
           tarteaucitron.init({
-            privacyUrl: "/politique-de-confidentialite",
+            privacyUrl: "${privacy}",
             bodyPosition: "bottom",
             hashtag: "#tarteaucitron",
             cookieName: "tarteaucitron",
@@ -41,7 +43,7 @@ export default function CookieConsent() {
             moreInfoLink: true,
             useExternalCss: false,
             useExternalJs: false,
-            readmoreLink: "/politique-de-confidentialite",
+            readmoreLink: "${privacy}",
             mandatory: true,
             mandatoryCta: true,
             googleConsentMode: true,

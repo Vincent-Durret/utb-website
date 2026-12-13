@@ -7,17 +7,11 @@ import { usePathname } from "next/navigation";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useReducedMotion } from "@/lib/useReducedMotion";
+import { useI18n } from "@/components/i18n/I18nProvider";
+import { SERVICE_SLUGS } from "@/lib/slugs";
+import LangSwitcher from "@/components/layout/LangSwitcher";
 
 gsap.registerPlugin(ScrollTrigger);
-
-const SERVICES = [
-  { label: "Terrasses en bois", href: "/services/terrasses-en-bois" },
-  { label: "Terrasses sur pilotis", href: "/services/terrasses-sur-pilotis" },
-  { label: "Terrasses piscines & jardins", href: "/services/terrasses-piscines-jardins" },
-  { label: "Pergolas", href: "/services/pergolas" },
-  { label: "Aménagements extérieurs", href: "/services/amenagements-exterieurs" },
-  { label: "Abris de voiture", href: "/services/abris-de-voiture" },
-];
 
 export default function Nav() {
   const navRef = useRef<HTMLElement>(null);
@@ -27,6 +21,8 @@ export default function Nav() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const pathname = usePathname();
   const reducedMotion = useReducedMotion();
+  const { t, href } = useI18n();
+  const SERVICES = SERVICE_SLUGS.map((slug) => ({ label: t.services[slug], href: href(`/services/${slug}`) }));
 
   useEffect(() => {
     const nav = navRef.current;
@@ -68,12 +64,12 @@ export default function Nav() {
   return (
     <nav
       ref={navRef}
-      aria-label="Navigation principale"
+      aria-label={t.nav.ariaLabel}
       className="fixed top-0 left-0 right-0 z-50 bg-creme/95 backdrop-blur-sm border-b border-beige-card"
     >
       <div className="max-w-7xl mx-auto px-6 flex items-center justify-between h-20">
         {/* Logo */}
-        <Link href="/" className="relative block shrink-0" aria-label="Univers Terrasses Bois — Accueil">
+        <Link href={href("/")} className="relative block shrink-0" aria-label={t.nav.homeAria}>
           <Image
             src="/images/logo/logo-utb.png"
             alt="Univers Terrasses Bois"
@@ -85,7 +81,7 @@ export default function Nav() {
         </Link>
 
         {/* Desktop menu */}
-        <div className="hidden lg:flex items-center gap-8" role="menubar">
+        <div className="hidden xl:flex items-center gap-7 whitespace-nowrap" role="menubar">
           {/* Services dropdown */}
           <div className="relative" ref={dropdownRef}>
             <button
@@ -102,7 +98,7 @@ export default function Nav() {
               aria-expanded={servicesOpen}
               aria-controls="services-dropdown"
             >
-              Services
+              {t.nav.services}
               <svg
                 width="10" height="6" viewBox="0 0 10 6" fill="none"
                 aria-hidden="true"
@@ -138,29 +134,28 @@ export default function Nav() {
             )}
           </div>
 
-          <Link href="/realisations" className="label-upper font-bold text-[#635454] hover:text-brun cursor-pointer transition-colors">
-            Réalisations
+          <Link href={href("/realisations")} className="label-upper font-bold text-[#635454] hover:text-brun cursor-pointer transition-colors">
+            {t.nav.realisations}
           </Link>
-          <Link href="/actualites-bois" className="label-upper font-bold text-[#635454] hover:text-brun cursor-pointer transition-colors">
-            Actualités
+          <Link href={href("/actualites-bois")} className="label-upper font-bold text-[#635454] hover:text-brun cursor-pointer transition-colors">
+            {t.nav.news}
           </Link>
-          <Link href="/a-propos" className="label-upper font-bold text-[#635454] hover:text-brun cursor-pointer transition-colors">
-            Qui sommes-nous
+          <Link href={href("/a-propos")} className="label-upper font-bold text-[#635454] hover:text-brun cursor-pointer transition-colors">
+            {t.nav.about}
           </Link>
 
-          <Link
-            href="/contact"
-            className="btn btn-primary btn-sm"
-          >
-            Devis gratuit
+          <LangSwitcher />
+
+          <Link href={href("/contact")} className="btn btn-primary btn-sm">
+            {t.common.freeQuote}
           </Link>
         </div>
 
         {/* Mobile burger */}
         <button
-          className="lg:hidden flex flex-col gap-1.5 p-2"
+          className="xl:hidden flex flex-col gap-1.5 p-2"
           onClick={() => setMobileOpen(!mobileOpen)}
-          aria-label={mobileOpen ? "Fermer le menu" : "Ouvrir le menu"}
+          aria-label={mobileOpen ? t.nav.closeMenu : t.nav.openMenu}
           aria-expanded={mobileOpen}
           aria-controls="mobile-menu"
         >
@@ -174,23 +169,24 @@ export default function Nav() {
       {mobileOpen && (
         <div
           id="mobile-menu"
-          className="lg:hidden bg-creme border-t border-beige-card px-6 py-4 flex flex-col gap-4"
+          className="xl:hidden bg-creme border-t border-beige-card px-6 py-4 flex flex-col gap-4"
           role="navigation"
-          aria-label="Menu mobile"
+          aria-label={t.nav.mobileMenu}
         >
           <div className="flex flex-col gap-2">
-            <span className="label-upper text-dore text-[9px]" aria-hidden="true">Services</span>
+            <span className="label-upper text-dore text-[9px]" aria-hidden="true">{t.nav.services}</span>
             {SERVICES.map((s) => (
               <Link key={s.href} href={s.href} className="text-sm text-noir-bois hover:text-brun pl-2">
                 {s.label}
               </Link>
             ))}
           </div>
-          <Link href="/realisations" className="label-upper text-noir-bois hover:text-brun">Réalisations</Link>
-          <Link href="/actualites-bois" className="label-upper text-noir-bois hover:text-brun">Actualités</Link>
-          <Link href="/a-propos" className="label-upper text-noir-bois hover:text-brun">Qui sommes-nous</Link>
-          <Link href="/contact" className="btn btn-primary">
-            Devis gratuit
+          <Link href={href("/realisations")} className="label-upper text-noir-bois hover:text-brun">{t.nav.realisations}</Link>
+          <Link href={href("/actualites-bois")} className="label-upper text-noir-bois hover:text-brun">{t.nav.news}</Link>
+          <Link href={href("/a-propos")} className="label-upper text-noir-bois hover:text-brun">{t.nav.about}</Link>
+          <LangSwitcher className="-ml-1" />
+          <Link href={href("/contact")} className="btn btn-primary">
+            {t.common.freeQuote}
           </Link>
         </div>
       )}

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useReducedMotion } from "@/lib/useReducedMotion";
-import { FAQS } from "./faqs";
+import { useI18n } from "@/components/i18n/I18nProvider";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -14,6 +14,7 @@ export default function FaqSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const answersRef = useRef<(HTMLElement | null)[]>([]);
   const reducedMotion = useReducedMotion();
+  const { t } = useI18n();
 
   useEffect(() => {
     if (reducedMotion) return;
@@ -58,13 +59,13 @@ export default function FaqSection() {
     >
       <div className="max-w-3xl mx-auto px-6">
         <div className="text-center mb-12">
-          <div className="label-upper text-brun text-[9px] mb-3" aria-hidden="true">Questions fréquentes</div>
-          <h2 className="text-noir-bois">FAQ</h2>
+          <div className="label-upper text-brun text-[9px] mb-3" aria-hidden="true">{t.home.faq.kicker}</div>
+          <h2 className="text-noir-bois">{t.home.faq.title}</h2>
           <div className="dore-line mx-auto mt-4" aria-hidden="true" />
         </div>
 
         <dl className="flex flex-col gap-2">
-          {FAQS.map((faq, i) => {
+          {t.home.faq.items.map((faq, i) => {
             const isOpen = open === i;
             const answerId = `faq-answer-${i}`;
             const buttonId = `faq-btn-${i}`;

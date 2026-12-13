@@ -1,5 +1,6 @@
 import { defineField, defineType } from "sanity";
 import { paragraphs, photosArray, seoDescription, slugReadOnly } from "./pageFields";
+import { localeString } from "./locale";
 
 export default defineType({
   name: "ville",
@@ -7,12 +8,7 @@ export default defineType({
   type: "document",
   fields: [
     slugReadOnly,
-    defineField({
-      name: "name",
-      title: "Nom de la ville",
-      type: "string",
-      validation: (Rule) => Rule.required(),
-    }),
+    localeString("name", "Nom de la ville", { description: "Forme d'usage dans chaque langue (ex. Nice, Nizza)." }),
     defineField({
       name: "dept",
       title: "Département",
@@ -24,5 +20,5 @@ export default defineType({
     paragraphs,
     photosArray("photos", "Photos « Nos réalisations »"),
   ],
-  preview: { select: { title: "name", subtitle: "dept" } },
+  preview: { select: { title: "name.fr", subtitle: "dept" } },
 });

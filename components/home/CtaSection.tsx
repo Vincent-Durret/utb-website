@@ -5,6 +5,7 @@ import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useReducedMotion } from "@/lib/useReducedMotion";
+import { useI18n } from "@/components/i18n/I18nProvider";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -12,6 +13,8 @@ export default function CtaSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const innerRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
+  const { t, href } = useI18n();
+  const c = t.home.cta;
 
   useEffect(() => {
     if (reducedMotion) return;
@@ -39,21 +42,20 @@ export default function CtaSection() {
   return (
     <section ref={sectionRef} className="bg-brun py-20">
       <div ref={innerRef} className="max-w-3xl mx-auto px-6 text-center opacity-0">
-        <div className="label-upper text-beige-card/60 text-[9px] mb-4">Votre projet commence ici</div>
-        <h2 className="text-creme mb-4">Demandez à être rappelé</h2>
+        <div className="label-upper text-beige-card/60 text-[9px] mb-4">{c.kicker}</div>
+        <h2 className="text-creme mb-4">{c.title}</h2>
         <div className="dore-line mx-auto mb-6" />
         <p className="text-creme/70 mb-8">
-          Un conseiller vous rappelle immédiatement.<br />
-          Disponible du lundi au samedi de 8h00 à 19h00.<br />
-          Pour les particuliers, entreprises et collectivités, nous nous engageons à vous remettre
-          une étude personnalisée dans les 72 heures.
+          {c.lines[0]}<br />
+          {c.lines[1]}<br />
+          {c.lines[2]}
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <Link
-            href="/contact"
+            href={href("/contact")}
             className="btn btn-primary"
           >
-            Nous contacter →
+            {c.button}
           </Link>
           <a
             href="tel:+33755625251"
@@ -62,7 +64,7 @@ export default function CtaSection() {
             07 55 62 52 51
           </a>
         </div>
-        <p className="text-creme/40 text-xs mt-8">
+        <p className="text-creme/40 text-xs mt-8" data-i18n-skip>
           1503 Route des Dolines · 06560 Valbonne – Sophia Antipolis
         </p>
       </div>

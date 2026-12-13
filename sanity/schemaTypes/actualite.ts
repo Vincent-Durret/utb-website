@@ -1,21 +1,17 @@
 import { defineField, defineType } from "sanity";
+import { localeBlocks, localeString, localeText } from "./locale";
 
 export default defineType({
   name: "actualite",
   title: "Actualité",
   type: "document",
   fields: [
-    defineField({
-      name: "title",
-      title: "Titre",
-      type: "string",
-      validation: (Rule) => Rule.required(),
-    }),
+    localeString("title", "Titre"),
     defineField({
       name: "slug",
       title: "Slug (URL)",
       type: "slug",
-      options: { source: "title" },
+      options: { source: "title.fr" },
       validation: (Rule) => Rule.required(),
     }),
     defineField({
@@ -24,48 +20,22 @@ export default defineType({
       type: "datetime",
       validation: (Rule) => Rule.required(),
     }),
-    defineField({
-      name: "excerpt",
-      title: "Résumé",
-      type: "text",
-      rows: 3,
+    localeText("excerpt", "Résumé", {
       description: "Court texte affiché dans la liste des actualités",
-      validation: (Rule) => Rule.required().max(300),
+      maxWarning: { max: 300, message: "Le résumé doit rester court (300 caractères maximum)." },
     }),
     defineField({
       name: "coverImage",
       title: "Image principale",
       type: "image",
       options: { hotspot: true },
-      fields: [
-        defineField({
-          name: "alt",
-          title: "Texte alternatif",
-          type: "string",
-          validation: (Rule) => Rule.required(),
-        }),
-      ],
+      fields: [localeString("alt", "Texte alternatif")],
     }),
-    defineField({
-      name: "body",
-      title: "Contenu",
-      type: "array",
-      of: [
-        { type: "block" },
-        {
-          type: "image",
-          options: { hotspot: true },
-          fields: [
-            defineField({ name: "alt", title: "Alt", type: "string" }),
-            defineField({ name: "caption", title: "Légende", type: "string" }),
-          ],
-        },
-      ],
-    }),
+    localeBlocks("body", "Contenu", { required: false }),
   ],
   preview: {
     select: {
-      title: "title",
+      title: "title.fr",
       date: "publishedAt",
       media: "coverImage",
     },

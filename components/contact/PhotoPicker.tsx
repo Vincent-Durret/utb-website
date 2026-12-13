@@ -2,7 +2,9 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { compressImage } from "@/lib/compressImage";
-import { CONTACT_LIMITS, formatSize } from "@/lib/contact";
+import { CONTACT_LIMITS, formatSize as formatSizeIn } from "@/lib/contact";
+import { useI18n } from "@/components/i18n/I18nProvider";
+import { fmt } from "@/dictionaries/types";
 
 type Photo = { id: string; file: File; url: string | null }; // url = aperçu (images seulement)
 
@@ -10,6 +12,11 @@ const isPdf = (file: File) => file.type === "application/pdf";
 
 export default function PhotoPicker({ onChange }: { onChange: (files: File[]) => void }) {
   const inputId = useId();
+  const { t } = useI18n();
+  const tf = t.form.files;
+  const formatSize = (bytes: number) => formatSizeIn(bytes, t.form.units);
+  const max = CONTACT_LIMITS.maxFiles;
+  const totalMax = formatSize(CONTACT_LIMITS.maxTotalBytes);
   const inputRef = useRef<HTMLInputElement>(null);
   const [photos, setPhotos] = useState<Photo[]>([]);
   const [busy, setBusy] = useState(false);
@@ -38,7 +45,7 @@ export default function PhotoPicker({ onChange }: { onChange: (files: File[]) =>
     const room = CONTACT_LIMITS.maxFiles - photos.length;
     const messages: string[] = [];
     if (picked.length > room) {
-      messages.push(`${CONTACT_LIMITS.maxFiles} fichiers au maximum : certains n'ont pas été ajoutés.`);
+      messages.push(fmt(tf.tooMany, { max }));
     }
 
     setBusy(true);
@@ -49,13 +56,13 @@ export default function PhotoPicker({ onChange }: { onChange: (files: File[]) =>
         // Les photos sont réduites ; les PDF sont envoyés tels quels.
         const small = isPdf(file) ? file : await compressImage(file);
         if (running + small.size > CONTACT_LIMITS.maxTotalBytes) {
-          messages.push(`« ${file.name} » (${formatSize(small.size)}) n'a pas été ajouté : le total dépasserait ${formatSize(CONTACT_LIMITS.maxTotalBytes)}.`);
+          messages.push(fmt(tf.tooBig, { name: file.name, size: formatSize(small.size), total: totalMax }));
           continue;
         }
         running += small.size;
         added.push({ id: crypto.randomUUID(), file: small, url: isPdf(small) ? null : URL.createObjectURL(small) });
       } catch {
-        messages.push(`« ${file.name} » n'a pas pu être lue (format non pris en charge).`);
+        messages.push(fmt(tf.unreadable, { name: file.name }));
       }
     }
     setBusy(false);
@@ -71,16 +78,16 @@ export default function PhotoPicker({ onChange }: { onChange: (files: File[]) =>
   }
 
   const full = photos.length >= CONTACT_LIMITS.maxFiles;
-  const help = `Facultatif. Jusqu'à ${CONTACT_LIMITS.maxFiles} fichiers : photos (JPEG, PNG, WebP), réduites automatiquement avant l'envoi, ou documents PDF (plans, devis…). Poids total maximum : ${formatSize(CONTACT_LIMITS.maxTotalBytes)}.`;
+  const help = fmt(tf.help, { max, total: totalMax });
   const summary =
     photos.length === 0
-      ? "Aucun fichier choisi"
-      : `${photos.length} fichier${photos.length > 1 ? "s" : ""} sélectionné${photos.length > 1 ? "s" : ""}`;
+      ? tf.none
+      : fmt(photos.length > 1 ? tf.selectedMany : tf.selectedOne, { n: photos.length });
 
   return (
     <div>
       <label htmlFor={inputId} className="label-upper text-[9px] text-brun block mb-1.5">
-        Photos ou documents de votre projet
+        {tf.label}
       </label>
       <p id={`${inputId}-help`} className="text-muted text-xs mb-3">
         {help}
@@ -98,18 +105,18 @@ export default function PhotoPicker({ onChange }: { onChange: (files: File[]) =>
           onChange={(e) => handleFiles(e.target.files)}
           className="sr-only peer"
         />
-        {/* Le texte du champ natif dépend de la langue du navigateur : on le remplace pour tout écrire en français */}
+        {/* Le texte du champ natif dépend de la langue du navigateur : on le remplace par un texte dans la langue de la page */}
         <label
           htmlFor={inputId}
           className="btn btn-outline btn-sm cursor-pointer peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-dore peer-disabled:opacity-50 peer-disabled:cursor-not-allowed"
         >
-          Choisir des fichiers
+          {tf.choose}
         </label>
         <span className="text-muted text-sm">{summary}</span>
       </div>
 
       <div aria-live="polite" className="mt-2 text-xs">
-        {busy && <p className="text-brun">Préparation des photos…</p>}
+        {busy && <p className="text-brun">{tf.preparing}</p>}
         {error && <p className="text-red-700">{error}</p>}
       </div>
 
@@ -120,12 +127,12 @@ export default function PhotoPicker({ onChange }: { onChange: (files: File[]) =>
               <li key={p.id} className="relative bg-white border border-beige-card">
                 {p.url ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={p.url} alt={`Aperçu : ${p.file.name}`} className="w-full aspect-[4/3] object-cover" />
+                  <img src={p.url} alt={fmt(tf.previewAlt, { name: p.file.name })} className="w-full aspect-[4/3] object-cover" />
                 ) : (
                   <div
                     className="w-full aspect-[4/3] bg-beige flex items-center justify-center label-upper text-brun"
                     role="img"
-                    aria-label={`Document PDF : ${p.file.name}`}
+                    aria-label={fmt(tf.pdfAria, { name: p.file.name })}
                   >
                     PDF
                   </div>
@@ -136,7 +143,7 @@ export default function PhotoPicker({ onChange }: { onChange: (files: File[]) =>
                 <button
                   type="button"
                   onClick={() => remove(p.id)}
-                  aria-label={`Retirer le fichier ${p.file.name}`}
+                  aria-label={fmt(tf.remove, { name: p.file.name })}
                   className="absolute top-1.5 right-1.5 w-7 h-7 rounded-full bg-noir-bois/80 text-white text-sm leading-none hover:bg-noir-bois focus-visible:outline-offset-2"
                 >
                   ×
@@ -145,7 +152,7 @@ export default function PhotoPicker({ onChange }: { onChange: (files: File[]) =>
             ))}
           </ul>
           <p className="mt-2 text-xs text-muted">
-            {photos.length} / {CONTACT_LIMITS.maxFiles} fichiers · {formatSize(total)} sur {formatSize(CONTACT_LIMITS.maxTotalBytes)}
+            {fmt(tf.counter, { n: photos.length, max, size: formatSize(total), total: totalMax })}
           </p>
         </>
       )}

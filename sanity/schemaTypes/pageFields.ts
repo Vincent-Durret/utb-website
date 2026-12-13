@@ -1,4 +1,5 @@
 import { defineArrayMember, defineField } from "sanity";
+import { localeParagraphs, localeString, localeText } from "./locale";
 
 // Champs communs aux pages éditables (services, guides, villes).
 
@@ -11,30 +12,15 @@ export const slugReadOnly = defineField({
 });
 
 export const seoDescription = (name: string) =>
-  defineField({
-    name,
-    title: "Description SEO",
-    type: "text",
-    rows: 3,
+  localeText(name, "Description SEO", {
     description: "Texte affiché par Google sous le titre. Idéalement moins de 160 caractères.",
-    validation: (Rule) => Rule.required().max(160).warning("Au-delà de 160 caractères, Google coupe le texte."),
+    maxWarning: { max: 160, message: "Au-delà de 160 caractères, Google coupe le texte." },
   });
 
-export const paragraphs = defineField({
-  name: "intro",
-  title: "Texte de la page",
-  type: "array",
-  description: "Un paragraphe par ligne.",
-  of: [defineArrayMember({ type: "text", rows: 4 })],
-  validation: (Rule) => Rule.required().min(1),
-});
+export const paragraphs = localeParagraphs("intro", "Texte de la page", { description: "Un paragraphe par ligne." });
 
-const altField = defineField({
-  name: "alt",
-  title: "Texte alternatif",
-  type: "string",
+const altField = localeString("alt", "Texte alternatif", {
   description: "Décrit l'image (accessibilité et référencement).",
-  validation: (Rule) => Rule.required(),
 });
 
 export const imageWithAlt = (name: string, title: string) =>

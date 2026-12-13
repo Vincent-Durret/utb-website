@@ -5,46 +5,18 @@ import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useReducedMotion } from "@/lib/useReducedMotion";
+import { useI18n } from "@/components/i18n/I18nProvider";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const SERVICES = [
-  {
-    num: "01",
-    title: "Terrasses en bois",
-    desc: "Esthétique chaleureuse, durabilité exceptionnelle et grande polyvalence d'aménagement. Visserie inox, ponçage intégral en fin de chantier.",
-    href: "/services/terrasses-en-bois",
-  },
-  {
-    num: "02",
-    title: "Terrasses sur pilotis",
-    desc: "Terrain en pente ou espace non accessible ? La terrasse sur pilotis s'adapte à toutes les configurations et vous permet d'agrandir votre surface habitable.",
-    href: "/services/terrasses-sur-pilotis",
-  },
-  {
-    num: "03",
-    title: "Pergolas",
-    desc: "Abris voitures, pergolas, jardinières, ponts japonais, abris de jardin… Bois massif, conception sur mesure, finitions soignées.",
-    href: "/services/pergolas",
-  },
-  {
-    num: "04",
-    title: "Terrasses piscines & jardins",
-    desc: "Les terrasses en bois épousent les contours de votre piscine et créent une plage pour la détente. Essences résistantes à l'humidité et aux traitements chlorés.",
-    href: "/services/terrasses-piscines-jardins",
-  },
-  {
-    num: "05",
-    title: "Aménagements extérieurs",
-    desc: "Garde-corps, luminaires, jardinières, clôtures, portails bois. Chaque élément conçu pour s'intégrer harmonieusement à votre terrasse.",
-    href: "/services/amenagements-exterieurs",
-  },
-  {
-    num: "06",
-    title: "Abris de voiture",
-    desc: "Pour prendre soin de votre véhicule, optez pour un carport en bois. Design ou classique, ce matériau écologique se fond avec l'environnement. Structure en bois de Douglas.",
-    href: "/services/abris-de-voiture",
-  },
+// Ordre d'affichage des services (les textes viennent du dictionnaire, même ordre)
+const SERVICE_PATHS = [
+  "/services/terrasses-en-bois",
+  "/services/terrasses-sur-pilotis",
+  "/services/pergolas",
+  "/services/terrasses-piscines-jardins",
+  "/services/amenagements-exterieurs",
+  "/services/abris-de-voiture",
 ];
 
 export default function ServicesSection() {
@@ -53,6 +25,14 @@ export default function ServicesSection() {
   const listRef = useRef<HTMLDivElement>(null);
   const descRefs = useRef<(HTMLElement | null)[]>([]);
   const reducedMotion = useReducedMotion();
+  const { t, href } = useI18n();
+  const tx = t.home.services;
+  const SERVICES = SERVICE_PATHS.map((path, i) => ({
+    num: String(i + 1).padStart(2, "0"),
+    title: tx.items[i].title,
+    desc: tx.items[i].desc,
+    href: href(path),
+  }));
 
   // Entrance animation — rows slide in from left, staggered
   useEffect(() => {
@@ -111,9 +91,9 @@ export default function ServicesSection() {
         {/* Header */}
         <div className="text-center mb-14">
           <div className="label-upper text-brun text-[9px] mb-3" aria-hidden="true">
-            Ce que nous faisons
+            {tx.kicker}
           </div>
-          <h2 className="text-noir-bois">Nos services</h2>
+          <h2 className="text-noir-bois">{tx.title}</h2>
           <div className="dore-line mx-auto mt-4" aria-hidden="true" />
         </div>
 
@@ -177,7 +157,7 @@ export default function ServicesSection() {
                       href={s.href}
                       className="flex-shrink-0 label-upper text-brun text-[9px] border-b border-brun pb-0.5 hover:text-dore hover:border-dore transition-colors self-start"
                     >
-                      Découvrir →
+                      {tx.discover}
                     </Link>
                   </div>
                 </div>
@@ -190,10 +170,10 @@ export default function ServicesSection() {
 
         <div className="text-center mt-12">
           <Link
-            href="/nos-services"
+            href={href("/nos-services")}
             className="inline-block border-b border-brun text-brun label-upper text-[9px] pb-0.5 hover:text-dore hover:border-dore transition-colors"
           >
-            Voir tous nos services →
+            {tx.all}
           </Link>
         </div>
       </div>

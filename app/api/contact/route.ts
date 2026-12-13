@@ -1,8 +1,12 @@
 import { Resend } from "resend";
-import { CONTACT_LIMITS, PROJECT_OPTIONS, formatSize } from "@/lib/contact";
+import { CONTACT_LIMITS, formatSize } from "@/lib/contact";
 import { SITE_EMAIL } from "@/lib/site";
+import { getDictionary, fmt } from "@/dictionaries";
+import { asLocale, type Locale } from "@/lib/i18n";
 
-const PHONE_FALLBACK = "07 55 62 52 51";
+// Le mail envoyé à l'entreprise reste en français ; seuls les messages renvoyés au visiteur suivent sa langue.
+const fr = getDictionary("fr");
+const LANG_NAMES: Record<Locale, string> = { fr: "Français", en: "Anglais", it: "Italien" };
 
 const escapeHtml = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -32,8 +36,15 @@ export async function POST(request: Request) {
   try {
     form = await request.formData();
   } catch {
-    return fail("La demande n'a pas pu être lue. Merci de réessayer.", 400);
+    return fail(fr.form.errors.unreadable, 400);
   }
+
+  const lang = asLocale(text(form, "lang", 5));
+  const t = getDictionary(lang);
+  const e = t.form.errors;
+  const size = (bytes: number) => formatSize(bytes, t.form.units);
+  const totalMax = size(CONTACT_LIMITS.maxTotalBytes);
+  const phone = { phone: t.phone };
 
   // Champ piège (invisible pour un humain) : un robot le remplit, on répond "ok" sans rien envoyer.
   if (text(form, "website", 200)) return Response.json({ ok: true });
@@ -47,33 +58,33 @@ export async function POST(request: Request) {
   const message = text(form, "message", 5000);
 
   if (!prenom || !nom || !telephone || !ville) {
-    return fail("Merci de renseigner votre prénom, nom, téléphone et ville.", 400);
+    return fail(e.required, 400);
   }
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    return fail("L'adresse email ne semble pas valide.", 400);
+    return fail(e.email, 400);
   }
-  const projetLabel = PROJECT_OPTIONS.find((o) => o.value === projet)?.label ?? "Non précisé";
+  const projetLabel = (fr.form.projectOptions as Record<string, string>)[projet] ?? "Non précisé";
 
   const files = form.getAll("photos").filter((f): f is File => f instanceof File && f.size > 0);
   if (files.length > CONTACT_LIMITS.maxFiles) {
-    return fail(`Vous pouvez joindre ${CONTACT_LIMITS.maxFiles} fichiers au maximum.`, 400);
+    return fail(fmt(e.tooMany, { max: CONTACT_LIMITS.maxFiles }), 400);
   }
   if (files.some((f) => !(CONTACT_LIMITS.allowedTypes as readonly string[]).includes(f.type))) {
-    return fail("Seuls les photos (JPEG, PNG, WebP) et les documents PDF sont acceptés.", 400);
+    return fail(e.type, 400);
   }
   if (!(await Promise.all(files.map(matchesSignature))).every(Boolean)) {
-    return fail("Un des fichiers semble corrompu ou n'est pas du type annoncé.", 400);
+    return fail(e.signature, 400);
   }
   const total = files.reduce((sum, f) => sum + f.size, 0);
   if (total > CONTACT_LIMITS.maxTotalBytes) {
-    return fail(`Les fichiers pèsent ${formatSize(total)} : retirez-en un ou deux (maximum ${formatSize(CONTACT_LIMITS.maxTotalBytes)}).`, 413);
+    return fail(fmt(e.tooBig, { size: size(total), total: totalMax }), 413);
   }
 
   const apiKey = process.env.RESEND_API_KEY;
   const from = process.env.RESEND_FROM;
   if (!apiKey || !from) {
     console.error("[contact] RESEND_API_KEY ou RESEND_FROM manquant : demande non envoyée.");
-    return fail(`L'envoi est momentanément indisponible. Appelez-nous au ${PHONE_FALLBACK}.`, 503);
+    return fail(fmt(e.unavailable, phone), 503);
   }
 
   const lignes: [string, string][] = [
@@ -83,6 +94,7 @@ export async function POST(request: Request) {
     ["Email", email || "Non renseigné"],
     ["Ville", ville],
     ["Type de projet", projetLabel],
+    ["Langue du client", LANG_NAMES[lang]],
     ["Fichiers joints", files.length ? String(files.length) : "Aucun"],
   ];
 
@@ -111,7 +123,7 @@ export async function POST(request: Request) {
 
   if (error) {
     console.error("[contact] Resend :", error);
-    return fail(`L'envoi a échoué. Appelez-nous au ${PHONE_FALLBACK}.`, 502);
+    return fail(fmt(e.failed, phone), 502);
   }
   return Response.json({ ok: true });
 }

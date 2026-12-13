@@ -1,5 +1,6 @@
 import { sanityClient, isSanityConfigured } from "./sanity.client";
 import imageUrlBuilder from "@sanity/image-url";
+import type { Locale } from "./i18n";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type SanityImageSource = any;
@@ -40,53 +41,52 @@ export type Avis = {
   order?: number;
 };
 
+// ── Langue ──────────────────────────────────────────────────────────────────
+// Les textes traduits sont des objets { fr, en, it }. Ces deux expressions GROQ renvoient la langue
+// demandée ($lang), sinon le français ; elles acceptent aussi l'ancienne forme (texte simple),
+// pour que le site fonctionne avant comme après la migration des données.
+/** Champ texte : chaîne simple ou { fr, en, it }. */
+const loc = (field: string) => `select(defined(${field}.fr) => coalesce(${field}[$lang], ${field}.fr), ${field})`;
+/** Champ tableau (paragraphes, contenu riche) : tableau simple ou { fr: [...], en: [...], it: [...] }. */
+const locArray = (field: string) => `select(defined(${field}[0]) => ${field}, coalesce(${field}[$lang], ${field}.fr))`;
+
 // Queries — return empty results if Sanity is not yet configured
-export async function getRealisations(service?: string): Promise<Realisation[]> {
+export async function getRealisations(lang: Locale, service?: string): Promise<Realisation[]> {
   if (!isSanityConfigured) return [];
-  const filter = service ? `&& service == "${service}"` : "";
+  const filter = service ? "&& service == $service" : "";
   return sanityClient.fetch(
     `*[_type == "realisation" ${filter}] | order(date desc) {
-      _id, title, date, location, service,
-      "images": images[]{asset, alt},
-      description
-    }`
-  );
-}
-
-export async function getRealisation(slug: string): Promise<Realisation | null> {
-  if (!isSanityConfigured) return null;
-  return sanityClient.fetch(
-    `*[_type == "realisation" && slug.current == $slug][0] {
-      _id, title, date, location, service,
-      "images": images[]{asset, alt},
-      description
+      _id, "title": ${loc("title")}, date, location, service,
+      "images": images[]{asset, "alt": ${loc("alt")}},
+      "description": ${loc("description")}
     }`,
-    { slug }
+    { lang, service: service ?? null }
   );
 }
 
-export async function getActualites(): Promise<Actualite[]> {
+export async function getActualites(lang: Locale): Promise<Actualite[]> {
   if (!isSanityConfigured) return [];
   return sanityClient.fetch(
     `*[_type == "actualite"] | order(publishedAt desc) {
-      _id, title, slug, publishedAt, excerpt,
-      "coverImage": coverImage{asset, alt}
-    }`
+      _id, "title": ${loc("title")}, slug, publishedAt, "excerpt": ${loc("excerpt")},
+      "coverImage": coverImage{asset, "alt": ${loc("alt")}}
+    }`,
+    { lang }
   );
 }
 
-export async function getActualite(slug: string): Promise<Actualite | null> {
+export async function getActualite(slug: string, lang: Locale): Promise<Actualite | null> {
   if (!isSanityConfigured) return null;
   return sanityClient.fetch(
     `*[_type == "actualite" && slug.current == $slug][0] {
-      _id, title, slug, publishedAt, excerpt,
-      "coverImage": coverImage{asset, alt},
-      body[]{
+      _id, "title": ${loc("title")}, slug, publishedAt, "excerpt": ${loc("excerpt")},
+      "coverImage": coverImage{asset, "alt": ${loc("alt")}},
+      "body": ${locArray("body")}[]{
         ...,
         _type == "image" => { ..., asset-> }
       }
     }`,
-    { slug }
+    { slug, lang }
   );
 }
 
@@ -121,29 +121,29 @@ export type VilleDoc = {
 };
 
 const CONTENT_PAGE_PROJECTION = `{
-  title, h1, description, intro,
-  "hero": hero{asset, alt},
-  "gallery": coalesce(gallery[]{asset, alt}, [])
+  "title": ${loc("title")}, "h1": ${loc("h1")}, "description": ${loc("description")}, "intro": ${locArray("intro")},
+  "hero": hero{asset, "alt": ${loc("alt")}},
+  "gallery": coalesce(gallery[]{asset, "alt": ${loc("alt")}}, [])
 }`;
 
-async function getContentPage(type: "service" | "guide", slug: string): Promise<ContentPage | null> {
+async function getContentPage(type: "service" | "guide", slug: string, lang: Locale): Promise<ContentPage | null> {
   if (!isSanityConfigured) return null;
   return sanityClient.fetch(
     `*[_type == $type && slug == $slug][0] ${CONTENT_PAGE_PROJECTION}`,
-    { type, slug }
+    { type, slug, lang }
   );
 }
 
-export const getService = (slug: string) => getContentPage("service", slug);
-export const getGuide = (slug: string) => getContentPage("guide", slug);
+export const getService = (slug: string, lang: Locale) => getContentPage("service", slug, lang);
+export const getGuide = (slug: string, lang: Locale) => getContentPage("guide", slug, lang);
 
-export async function getVille(slug: string): Promise<VilleDoc | null> {
+export async function getVille(slug: string, lang: Locale): Promise<VilleDoc | null> {
   if (!isSanityConfigured) return null;
   return sanityClient.fetch(
     `*[_type == "ville" && slug == $slug][0] {
-      name, dept, seoDescription, intro,
-      "photos": coalesce(photos[]{asset, alt}, [])
+      "name": ${loc("name")}, dept, "seoDescription": ${loc("seoDescription")}, "intro": ${locArray("intro")},
+      "photos": coalesce(photos[]{asset, "alt": ${loc("alt")}}, [])
     }`,
-    { slug }
+    { slug, lang }
   );
 }

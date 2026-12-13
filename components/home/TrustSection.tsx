@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useReducedMotion } from "@/lib/useReducedMotion";
+import { useI18n } from "@/components/i18n/I18nProvider";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -50,32 +51,12 @@ const AwardIcon = () => (
   </svg>
 );
 
-const TRUST: { title: string; desc: string; icon: ReactNode }[] = [
-  {
-    title: "Assurance décennale MMA",
-    desc: "Responsabilité Civile & Décennale auprès des Mutuelles du Mans. Garantie 10 ans sur tous les ouvrages.",
-    icon: <ShieldIcon />,
-  },
-  {
-    title: "Bois certifiés durables",
-    desc: "Essences issues de forêts gérées durablement au Brésil. Ipé, Cumaru, Teck labellisés.",
-    icon: <LeafIcon />,
-  },
-  {
-    title: "Devis en 72h — Gratuit",
-    desc: "Étude personnalisée remise en 72h. Disponible du lundi au samedi de 8h à 19h.",
-    icon: <FileTextIcon />,
-  },
-  {
-    title: "Notre Passion, Notre Métier",
-    desc: "12 ans d'expertise. Équipe qualifiée, pointilleuse, créative et fière de son travail.",
-    icon: <AwardIcon />,
-  },
-];
+const TRUST_ICONS: ReactNode[] = [<ShieldIcon key="s" />, <LeafIcon key="l" />, <FileTextIcon key="f" />, <AwardIcon key="a" />];
 
 export default function TrustSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const reducedMotion = useReducedMotion();
+  const { t } = useI18n();
 
   useEffect(() => {
     if (reducedMotion) return;
@@ -108,9 +89,9 @@ export default function TrustSection() {
     <section ref={sectionRef} className="bg-beige py-14 border-t border-beige-card">
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-          {TRUST.map((item) => (
-            <div key={item.title} className="trust-item opacity-0 flex flex-col items-center text-center gap-3 py-4 px-2">
-              <span>{item.icon}</span>
+          {t.home.trust.map((item, i) => (
+            <div key={i} className="trust-item opacity-0 flex flex-col items-center text-center gap-3 py-4 px-2">
+              <span>{TRUST_ICONS[i]}</span>
               <h3 className="text-noir-bois font-semibold font-serif">{item.title}</h3>
               <p className="text-muted text-sm leading-relaxed">{item.desc}</p>
             </div>

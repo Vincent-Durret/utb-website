@@ -1,16 +1,18 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { Dictionary } from "@/dictionaries/types";
+import { localePath, type Locale } from "@/lib/i18n";
 
 type Photo = { src: string; alt: string };
 
 // Bandeau "Photos — Nos réalisations" affiché en bas des pages services, guides et villes.
-export default function RealisationsPhotos({ photos }: { photos: Photo[] }) {
+export default function RealisationsPhotos({ photos, lang, t }: { photos: Photo[]; lang: Locale; t: Dictionary }) {
   return (
     <section className="bg-creme py-14">
       <div className="max-w-5xl mx-auto px-6">
         <div className="text-center mb-8">
-          <div className="label-upper text-brun text-[9px] mb-3">Photos</div>
-          <h2 className="text-noir-bois">Nos réalisations</h2>
+          <div className="label-upper text-brun text-[9px] mb-3">{t.photosStrip.kicker}</div>
+          <h2 className="text-noir-bois">{t.photosStrip.title}</h2>
           <div className="dore-line mx-auto mt-4" />
         </div>
         {photos.length > 0 && (
@@ -30,10 +32,10 @@ export default function RealisationsPhotos({ photos }: { photos: Photo[] }) {
         )}
         <div className="text-center mt-10">
           <Link
-            href="/realisations"
+            href={localePath(lang, "/realisations")}
             className="btn btn-primary"
           >
-            Voir toutes nos réalisations
+            {t.photosStrip.button}
           </Link>
         </div>
       </div>

@@ -1,16 +1,12 @@
 import { defineField, defineType } from "sanity";
+import { localeString, localeText } from "./locale";
 
 export default defineType({
   name: "realisation",
   title: "Réalisation",
   type: "document",
   fields: [
-    defineField({
-      name: "title",
-      title: "Titre",
-      type: "string",
-      validation: (Rule) => Rule.required(),
-    }),
+    localeString("title", "Titre"),
     defineField({
       name: "date",
       title: "Date de réalisation",
@@ -46,27 +42,16 @@ export default defineType({
         {
           type: "image",
           options: { hotspot: true },
-          fields: [
-            defineField({
-              name: "alt",
-              title: "Texte alternatif",
-              type: "string",
-            }),
-          ],
+          fields: [localeString("alt", "Texte alternatif", { required: false })],
         },
       ],
       validation: (Rule) => Rule.min(1).error("Ajoutez au moins une photo"),
     }),
-    defineField({
-      name: "description",
-      title: "Description (optionnel)",
-      type: "text",
-      rows: 3,
-    }),
+    localeText("description", "Description (optionnel)", { required: false }),
   ],
   preview: {
     select: {
-      title: "title",
+      title: "title.fr",
       location: "location",
       media: "images.0",
     },

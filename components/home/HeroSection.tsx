@@ -6,6 +6,7 @@ import Image from "next/image";
 import gsap from "gsap";
 import { SplitText } from "gsap/SplitText";
 import { useReducedMotion } from "@/lib/useReducedMotion";
+import { useI18n } from "@/components/i18n/I18nProvider";
 
 gsap.registerPlugin(SplitText);
 
@@ -17,6 +18,8 @@ export default function HeroSection() {
   const subtitleRef = useRef<HTMLParagraphElement>(null);
   const ctasRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
+  const { t, href } = useI18n();
+  const h = t.home.hero;
 
   useEffect(() => {
     if (reducedMotion) return;
@@ -78,7 +81,7 @@ export default function HeroSection() {
       <div className="absolute inset-0">
         <Image
           src="/images/realisations/imgi_3_artisant-terrasse-bois-sur-mesure-cagnes-sur-mer-.jpg"
-          alt="Terrasse bois sur pilotis Côte d'Azur"
+          alt={h.imageAlt}
           fill
           priority
           className="object-cover"
@@ -91,41 +94,40 @@ export default function HeroSection() {
       <div className="relative z-10 max-w-2xl mx-auto px-6">
         <div ref={taglineRef} className="opacity-0 mb-5">
           <span className="label-upper text-dore text-[9px]">
-            Alpes-Maritimes · Var
+            {h.tagline}
           </span>
         </div>
 
         <h1 ref={titleRef} className="text-creme mb-5">
-          Spécialiste terrasses<br />
-          <em className="not-italic text-beige-card">bois sur pilotis</em>
+          {h.title1}<br />
+          <em className="not-italic text-beige-card">{h.title2}</em>
         </h1>
 
         <div ref={lineRef} className="dore-line mx-auto mb-6" />
 
         <p ref={subtitleRef} className="opacity-0 text-beige mb-8 max-w-md mx-auto">
-          Vous souhaitez une terrasse de qualité, raffinée, élégante et durable ?
-          Faites appel à nous. Votre Satisfaction est notre Satisfaction.
+          {h.subtitle}
         </p>
 
         <div ref={ctasRef} className="flex flex-col sm:flex-row gap-4 justify-center">
           <Link
-            href="/realisations"
+            href={href("/realisations")}
             className="btn btn-outline-light"
           >
-            Nos réalisations
+            {h.ctaRealisations}
           </Link>
           <Link
-            href="/contact"
+            href={href("/contact")}
             className="btn btn-primary"
           >
-            Devis gratuit
+            {t.common.freeQuote}
           </Link>
         </div>
       </div>
 
       {/* Scroll indicator */}
       <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-creme/40">
-        <span className="label-upper font-bold text-creme text-[10px]">Découvrir</span>
+        <span className="label-upper font-bold text-creme text-[10px]">{h.scroll}</span>
         <div className="w-px h-10 bg-creme animate-pulse" />
       </div>
     </section>

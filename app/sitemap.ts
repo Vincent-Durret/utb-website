@@ -8,7 +8,7 @@ const STATIC = ["/", "/nos-services", "/realisations", "/actualites-bois", "/a-p
 export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const actualites = await getActualites();
+  const actualites = await getActualites("fr");
   return [
     ...STATIC.map((p) => ({ url: abs(p) })),
     ...SERVICE_SLUGS.map((s) => ({ url: abs(`/services/${s}`) })),

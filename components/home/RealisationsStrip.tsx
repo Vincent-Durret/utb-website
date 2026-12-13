@@ -6,17 +6,10 @@ import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useReducedMotion } from "@/lib/useReducedMotion";
+import { useI18n } from "@/components/i18n/I18nProvider";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const SERVICE_LABELS: Record<string, string> = {
-  "terrasses-bois": "Terrasse en bois",
-  "sur-pilotis": "Sur pilotis",
-  "pergolas": "Pergola",
-  "piscines": "Terrasse piscine",
-  "amenagements": "Aménagement extérieur",
-  "teck": "Toiture teck",
-};
 
 // Normalized type — resolved image URLs passed from server
 export type RealisationPreview = {
@@ -69,6 +62,9 @@ export default function RealisationsStrip({ realisations }: Props) {
   const mainPhotoRef = useRef<HTMLDivElement>(null);
   const thumbsRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
+  const { t, href } = useI18n();
+  const tx = t.home.realisations;
+  const types: Record<string, string> = t.realisationTypes;
 
   const active = data[activeIndex];
 
@@ -130,8 +126,8 @@ export default function RealisationsStrip({ realisations }: Props) {
 
         {/* Header */}
         <div className="text-center mb-10">
-          <div className="label-upper text-dore text-[9px] mb-3" aria-hidden="true">Portfolio</div>
-          <h2 className="text-creme">Nos dernières réalisations</h2>
+          <div className="label-upper text-dore text-[9px] mb-3" aria-hidden="true">{tx.kicker}</div>
+          <h2 className="text-creme">{tx.title}</h2>
           <div className="dore-line mx-auto mt-4" aria-hidden="true" />
         </div>
 
@@ -160,7 +156,7 @@ export default function RealisationsStrip({ realisations }: Props) {
             <div>
               {active.service && (
                 <div className="label-upper text-dore text-[9px] mb-2">
-                  {SERVICE_LABELS[active.service] ?? active.service}
+                  {types[active.service] ?? active.service}
                 </div>
               )}
               <h3 className="text-creme font-serif">
@@ -171,10 +167,10 @@ export default function RealisationsStrip({ realisations }: Props) {
               )}
             </div>
             <Link
-              href="/realisations"
+              href={href("/realisations")}
               className="flex-shrink-0 border border-dore/60 text-dore label-upper text-[9px] px-4 py-2.5 hover:bg-dore hover:text-noir-bois transition-colors"
             >
-              Voir →
+              {tx.see}
             </Link>
           </div>
         </div>
@@ -184,7 +180,7 @@ export default function RealisationsStrip({ realisations }: Props) {
           ref={thumbsRef}
           className="flex gap-2 mt-2"
           role="tablist"
-          aria-label="Sélectionner une réalisation"
+          aria-label={tx.thumbsLabel}
         >
           {data.map((r, i) => (
             <button
@@ -213,10 +209,10 @@ export default function RealisationsStrip({ realisations }: Props) {
         {/* CTA */}
         <div className="text-center mt-10">
           <Link
-            href="/realisations"
+            href={href("/realisations")}
             className="btn btn-outline-gold"
           >
-            Toutes nos réalisations →
+            {tx.all}
           </Link>
         </div>
 

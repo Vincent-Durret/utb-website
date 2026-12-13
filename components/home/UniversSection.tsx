@@ -5,6 +5,7 @@ import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useReducedMotion } from "@/lib/useReducedMotion";
+import { useI18n } from "@/components/i18n/I18nProvider";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -13,6 +14,8 @@ export default function UniversSection() {
   const imageRef = useRef<HTMLDivElement>(null);
   const textRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
+  const { t } = useI18n();
+  const u = t.home.univers;
 
   useEffect(() => {
     if (reducedMotion) return;
@@ -61,7 +64,7 @@ export default function UniversSection() {
         <div ref={imageRef} className="relative aspect-[4/3] overflow-hidden rounded-sm">
           <Image
             src="/images/accueil/1-meilleur-artisant-terrasse-bois-nice-mandelieu-fayence-2048x1366.jpeg"
-            alt="Terrasse bois côte d'Azur — Univers Terrasses Bois"
+            alt={u.imageAlt}
             fill
             className="object-cover"
             sizes="(max-width: 1920px) 100vw, 50vw"
@@ -71,19 +74,15 @@ export default function UniversSection() {
 
         {/* Text */}
         <div ref={textRef} className="opacity-0">
-          <div className="label-upper text-brun text-[9px] mb-3">Notre savoir-faire</div>
+          <div className="label-upper text-brun text-[9px] mb-3">{u.kicker}</div>
           <h2 className="text-noir-bois mb-4">
-            L&apos;Univers de la<br />Terrasse bois
+            {u.title1}<br />{u.title2}
           </h2>
           <div className="dore-line mb-6" />
           <p className="text-muted mb-4">
-            L&apos;Entreprise <strong className="text-dore">Univers Terrasses Bois</strong> basée sur Sophia Antipolis intervient principalement dans les
-            Alpes-Maritimes (06) et le Var (83). Menton, Monaco, Nice, Cannes, Mandelieu,
-            Fréjus, St Tropez… Nous nous adaptons à chaque terrain et configuration.
+            {u.p1Before}<strong className="text-dore">Univers Terrasses Bois</strong>{u.p1After}
           </p>
-          <p className="text-muted">
-          N’hésitez pas à nous consulter, nous sommes disponibles quand vous l’êtes et à l’écoute de vos désirs. Nous vous apportons les solutions peu importe la difficulté et les contraintes de votre terrain, nous adaptons votre terrasse à sa configuration et respectons votre environnement. Faites vous plaisir dès maintenant !
-          </p>
+          <p className="text-muted">{u.p2}</p>
         </div>
       </div>
     </section>

@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useReducedMotion } from "@/lib/useReducedMotion";
+import { useI18n } from "@/components/i18n/I18nProvider";
+import { fmt } from "@/dictionaries/types";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -23,8 +25,9 @@ type Props = {
 };
 
 function Stars({ rating }: { rating: number }) {
+  const { t } = useI18n();
   return (
-    <div className="flex gap-0.5" aria-label={`${rating} sur 5`}>
+    <div className="flex gap-0.5" role="img" aria-label={fmt(t.home.avis.stars, { n: rating })}>
       {Array.from({ length: 5 }, (_, i) => (
         <svg
           key={i}
@@ -44,10 +47,10 @@ function Stars({ rating }: { rating: number }) {
   );
 }
 
-function formatDate(date?: string) {
+function formatDate(date: string | undefined, lang: string) {
   if (!date) return null;
   try {
-    return new Intl.DateTimeFormat("fr-FR", {
+    return new Intl.DateTimeFormat(lang, {
       month: "long",
       year: "numeric",
     }).format(new Date(date));
@@ -71,15 +74,18 @@ function AvisCard({
   animate: boolean;
 }) {
   const [expanded, setExpanded] = useState(false);
+  const { lang, t } = useI18n();
   const needsTruncate = item.comment.length > COMMENT_LIMIT;
   const displayed =
     !needsTruncate || expanded
       ? item.comment
       : truncateComment(item.comment, COMMENT_LIMIT);
-  const dateLabel = formatDate(item.date);
+  const dateLabel = formatDate(item.date, lang);
 
   return (
     <blockquote
+      data-i18n-skip
+      lang="fr"
       className={`avis-item flex flex-col gap-4${animate ? " opacity-0" : ""}`}
     >
       <Stars rating={item.rating} />
@@ -92,7 +98,7 @@ function AvisCard({
             className="mt-2 label-upper text-[9px] text-brun hover:text-dore transition-colors"
             aria-expanded={expanded}
           >
-            {expanded ? "Voir moins" : "Voir plus"}
+            {expanded ? t.home.avis.less : t.home.avis.more}
           </button>
         )}
       </div>
@@ -111,6 +117,8 @@ function AvisCard({
 export default function AvisSection({ avis, googleUrl }: Props) {
   const sectionRef = useRef<HTMLElement>(null);
   const reducedMotion = useReducedMotion();
+  const { t } = useI18n();
+  const tx = t.home.avis;
 
   useEffect(() => {
     if (reducedMotion || avis.length === 0) return;
@@ -150,9 +158,9 @@ export default function AvisSection({ avis, googleUrl }: Props) {
     <section ref={sectionRef} className="bg-creme py-20 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6">
         <div className="text-center mb-14">
-          <div className="label-upper text-brun text-[9px] mb-3">Avis clients</div>
+          <div className="label-upper text-brun text-[9px] mb-3">{tx.kicker}</div>
           <h2 className="text-noir-bois">
-            Ce que disent nos clients
+            {tx.title}
           </h2>
           <div className="dore-line mx-auto mt-4" />
           <div className="mt-5 flex items-center justify-center gap-3 text-muted">
@@ -160,7 +168,7 @@ export default function AvisSection({ avis, googleUrl }: Props) {
             <span>
               <span className="text-noir-bois font-medium">{avg}</span>
               {" / 5 · "}
-              {avis.length} avis sélectionné{avis.length > 1 ? "s" : ""}
+              {fmt(avis.length > 1 ? tx.countMany : tx.countOne, { n: avis.length })}
             </span>
           </div>
         </div>
@@ -183,7 +191,7 @@ export default function AvisSection({ avis, googleUrl }: Props) {
               rel="noopener noreferrer"
               className="inline-block inline-flex gap-2 items-center border-b border-brun text-brun label-upper text-[9px] pb-0.5 hover:text-dore hover:border-dore transition-colors"
             >
-              Voir tous les avis sur Google
+              {tx.google}
               <span aria-hidden="true">→</span>
             </a>
           </div>

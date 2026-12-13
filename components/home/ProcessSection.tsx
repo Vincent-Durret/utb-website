@@ -6,6 +6,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { DrawSVGPlugin } from "gsap/DrawSVGPlugin";
 import { useReducedMotion } from "@/lib/useReducedMotion";
+import { useI18n } from "@/components/i18n/I18nProvider";
 import { SearchIcon, HammerIcon, KeyIcon } from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin);
@@ -13,20 +14,14 @@ gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin);
 const STEPS = [
   {
     num: "1",
-    title: "Étude",
-    desc: "Prise de cotes et examen du terrain, calcul des hauteurs sous fenêtres, prise de photos du lieu, étude pour décaissement éventuel et plans.",
     icon: <SearchIcon width={44} height={44} stroke="#c8a96e"/>,
   },
   {
     num: "2",
-    title: "Mise en place",
-    desc: "Gestion administrative, décaissement éventuel, mise en place de la structure, pose des lames et ponçage intégral de la terrasse.",
     icon: <HammerIcon width={44} height={44} stroke="#c8a96e"/>,
   },
   {
     num: "3",
-    title: "Livraison",
-    desc: "Réception des travaux ensemble. Le devis est dit « fourni posé » — nous fournissons le bois choisi et procédons à l'installation.",
     icon: <KeyIcon width={44} height={44} stroke="#c8a96e"/>,
   },
 ];
@@ -36,6 +31,8 @@ export default function ProcessSection() {
   const lineRef = useRef<SVGLineElement>(null);
   const stepsRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
+  const { t } = useI18n();
+  const p = t.home.process;
 
   useEffect(() => {
     if (reducedMotion) return;
@@ -86,9 +83,9 @@ export default function ProcessSection() {
     <section ref={sectionRef} className="bg-creme py-20 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6">
         <div className="text-center mb-14">
-          <div className="label-upper text-brun text-[9px] mb-3">Comment ça se passe</div>
+          <div className="label-upper text-brun text-[9px] mb-3">{p.kicker}</div>
           <h2 className="text-noir-bois">
-            Nous sommes présents du début<br className="hidden md:block" /> à la fin de votre projet
+            {p.title1}<br className="hidden md:block" /> {p.title2}
           </h2>
           <div className="dore-line mx-auto mt-4" />
         </div>
@@ -111,13 +108,13 @@ export default function ProcessSection() {
           </div>
 
           <div ref={stepsRef} className="grid grid-cols-1 md:grid-cols-3 gap-10 relative">
-            {STEPS.map((step) => (
+            {STEPS.map((step, i) => (
               <div key={step.num} className="flex flex-col items-center text-center opacity-0">
                 <div className="relative z-10 mb-6 w-32 h-32 md:w-40 md:h-40 bg-creme flex items-center justify-center">
                   {step.icon}
                 </div>
-                <h3 className="text-noir-bois font-serif mb-3">{step.title}</h3>
-                <p className="text-muted max-w-xs">{step.desc}</p>
+                <h3 className="text-noir-bois font-serif mb-3">{p.steps[i].title}</h3>
+                <p className="text-muted max-w-xs">{p.steps[i].desc}</p>
               </div>
             ))}
           </div>
@@ -126,10 +123,8 @@ export default function ProcessSection() {
         {/* Assurance note */}
         <div className="mt-14 bg-beige border border-beige-card p-6 text-center max-w-3xl mx-auto">
           <p className="text-muted text-texte leading-relaxed">
-            Nos ouvrages résistent au temps qui passe. Notre activité est couverte en
-            <strong className="text-dore"> Responsabilité Civile</strong> et{" "}
-            <strong className="text-dore">Responsabilité Civile Décennale</strong> auprès des
-            Mutuelles du Mans (MMA).
+            {p.insuranceBefore} <strong className="text-dore">{p.insuranceRc}</strong> {p.insuranceAnd}{" "}
+            <strong className="text-dore">{p.insuranceDecennale}</strong> {p.insuranceAfter}
           </p>
         </div>
       </div>

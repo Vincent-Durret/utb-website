@@ -1,7 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { Dictionary } from "@/dictionaries/types";
+import { localePath, type Locale } from "@/lib/i18n";
+import { SERVICE_SLUGS } from "@/lib/slugs";
 
-export default function Footer() {
+export default function Footer({ lang, t }: { lang: Locale; t: Dictionary }) {
+  const href = (path: string) => localePath(lang, path);
+  const linkClass = "text-sm text-white/60 hover:text-dore transition-colors";
+
   return (
     <footer className="bg-noir-footer text-creme">
       <div className="max-w-7xl mx-auto px-6 py-12">
@@ -15,26 +21,17 @@ export default function Footer() {
               height={88}
               className="h-14 w-auto mb-4"
             />
-            <p className="text-white/50 text-sm leading-relaxed">
-              Construction de terrasses et pergolas en bois raffiné pour particuliers, entreprises et collectivités.
-            </p>
+            <p className="text-white/50 text-sm leading-relaxed">{t.footer.tagline}</p>
           </div>
 
           {/* Services */}
           <div>
-            <div className="label-upper text-dore text-[9px] mb-4">Services</div>
+            <div className="label-upper text-dore text-[9px] mb-4">{t.footer.servicesTitle}</div>
             <ul className="space-y-2">
-              {[
-                { label: "Terrasses en bois", href: "/services/terrasses-en-bois" },
-                { label: "Terrasses sur pilotis", href: "/services/terrasses-sur-pilotis" },
-                { label: "Pergolas", href: "/services/pergolas" },
-                { label: "Aménagements extérieurs", href: "/services/amenagements-exterieurs" },
-                { label: "Terrasses piscines", href: "/services/terrasses-piscines-jardins" },
-                { label: "Abris de voiture", href: "/services/abris-de-voiture" },
-              ].map((l) => (
-                <li key={l.href}>
-                  <Link href={l.href} className="text-sm text-white/60 hover:text-dore transition-colors">
-                    {l.label}
+              {SERVICE_SLUGS.map((slug) => (
+                <li key={slug}>
+                  <Link href={href(`/services/${slug}`)} className={linkClass}>
+                    {t.services[slug]}
                   </Link>
                 </li>
               ))}
@@ -43,18 +40,18 @@ export default function Footer() {
 
           {/* Liens */}
           <div>
-            <div className="label-upper text-dore text-[9px] mb-4">À propos</div>
+            <div className="label-upper text-dore text-[9px] mb-4">{t.footer.aboutTitle}</div>
             <ul className="space-y-2">
               {[
-                { label: "Réalisations", href: "/realisations" },
-                { label: "Actualités", href: "/actualites-bois" },
-                { label: "Qui sommes-nous", href: "/a-propos" },
-                { label: "Contact", href: "/contact" },
-                { label: "Mentions légales", href: "/mentions-legales" },
-                { label: "Politique de confidentialité", href: "/politique-de-confidentialite" },
+                { label: t.nav.realisations, path: "/realisations" },
+                { label: t.nav.news, path: "/actualites-bois" },
+                { label: t.nav.about, path: "/a-propos" },
+                { label: t.footer.contact, path: "/contact" },
+                { label: t.footer.legal, path: "/mentions-legales" },
+                { label: t.footer.privacy, path: "/politique-de-confidentialite" },
               ].map((l) => (
-                <li key={l.href}>
-                  <Link href={l.href} className="text-sm text-white/60 hover:text-dore transition-colors">
+                <li key={l.path}>
+                  <Link href={href(l.path)} className={linkClass}>
                     {l.label}
                   </Link>
                 </li>
@@ -64,26 +61,26 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <div className="label-upper text-dore text-[9px] mb-4">Contact</div>
+            <div className="label-upper text-dore text-[9px] mb-4">{t.footer.contactTitle}</div>
             <address className="not-italic space-y-2 text-sm text-white/60">
-              <p>1503 Route des Dolines<br />06560 Valbonne – Sophia Antipolis</p>
+              <p data-i18n-skip>1503 Route des Dolines<br />06560 Valbonne – Sophia Antipolis</p>
               <a href="tel:+33755625251" className="block hover:text-dore transition-colors">
-                07 55 62 52 51
+                {lang === "fr" ? "07 55 62 52 51" : "+33 7 55 62 52 51"}
               </a>
               <a href="mailto:contact@universterrassesbois.fr" className="block hover:text-dore transition-colors">
                 contact@universterrassesbois.fr
               </a>
-              <p className="text-white/40 text-sm mt-2">Lun–Sam · 8h00–19h00</p>
+              <p className="text-white/40 text-sm mt-2">{t.footer.hours}</p>
             </address>
           </div>
         </div>
 
         {/* Bottom bar */}
         <div className="pt-6 flex flex-col md:flex-row justify-between items-center gap-3 text-white/30 text-[11px]">
-          <span>© {new Date().getFullYear()} Univers Terrasses Bois — Tous droits réservés</span>
+          <span>© {new Date().getFullYear()} Univers Terrasses Bois — {t.footer.rights}</span>
           <span className="text-dore font-serif tracking-widest text-sm">UTB</span>
-          <Link href="/mentions-legales" className="hover:text-white/60 transition-colors">
-            Mentions légales
+          <Link href={href("/mentions-legales")} className="hover:text-white/60 transition-colors">
+            {t.footer.legal}
           </Link>
         </div>
       </div>

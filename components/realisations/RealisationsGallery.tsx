@@ -2,25 +2,11 @@
 
 import { useEffect, useState, useCallback, useRef } from "react";
 import Image from "next/image";
+import { useI18n } from "@/components/i18n/I18nProvider";
+import { fmt } from "@/dictionaries/types";
 
-const SERVICE_LABELS: Record<string, string> = {
-  "terrasses-bois": "Terrasses en bois",
-  "sur-pilotis": "Sur pilotis",
-  "pergolas": "Pergolas",
-  "abris-de-voiture": "Abris de voiture",
-  "piscines": "Piscines",
-  "amenagements": "Aménagements",
-  "teck": "Teck",
-};
-
-const FILTERS: Array<{ label: string; value: string | null }> = [
-  { label: "Tout voir", value: null },
-  { label: "Terrasses en bois", value: "terrasses-bois" },
-  { label: "Terrasses sur pilotis", value: "sur-pilotis" },
-  { label: "Aménagements en bois", value: "amenagements" },
-  { label: "Abris de voitures", value: "abris-de-voiture" },
-  { label: "Pergolas", value: "pergolas" },
-];
+// Filtres de la galerie (libellés dans le dictionnaire : gallery.filters)
+const FILTER_VALUES = ["terrasses-bois", "sur-pilotis", "amenagements", "abris-de-voiture", "pergolas"] as const;
 
 export type RealisationItem = {
   _id: string;
@@ -50,6 +36,8 @@ const VARIANT_CLASS: Record<CardVariant, string> = {
 function RealisationCard({ item, index, variant = "small", onOpen }: CardProps) {
   const isLarge = variant === "large";
   const [ref, inView] = useInView<HTMLButtonElement>();
+  const { t } = useI18n();
+  const types: Record<string, string> = t.realisationTypes;
 
   return (
     <button
@@ -59,7 +47,7 @@ function RealisationCard({ item, index, variant = "small", onOpen }: CardProps) 
       className={`group relative overflow-hidden text-left focus-visible:outline-2 focus-visible:outline-dore focus-visible:outline-offset-2 transition-all duration-700 ease-out ${
         inView ? "opacity-100 translate-y-0 scale-100" : "opacity-0 translate-y-8 scale-[0.96]"
       } ${VARIANT_CLASS[variant]}`}
-      aria-label={`Voir ${item.title} en plein écran`}
+      aria-label={fmt(t.gallery.openFull, { title: item.title })}
     >
       <div className="relative h-full w-full overflow-hidden">
         {item.images[0] ? (
@@ -85,7 +73,7 @@ function RealisationCard({ item, index, variant = "small", onOpen }: CardProps) 
         {item.service && (
           <div className="absolute top-3 left-3">
             <span className="label-upper text-[9px] text-creme bg-dore/90 px-2 py-1">
-              {SERVICE_LABELS[item.service] ?? item.service}
+              {types[item.service] ?? item.service}
             </span>
           </div>
         )}
@@ -93,7 +81,7 @@ function RealisationCard({ item, index, variant = "small", onOpen }: CardProps) 
         {item.images.length > 1 && (
           <div className="absolute top-3 right-3">
             <span className="label-upper text-[9px] text-creme bg-noir-footer/60 px-2 py-1">
-              {item.images.length} photos
+              {fmt(t.gallery.photos, { n: item.images.length })}
             </span>
           </div>
         )}
@@ -160,6 +148,12 @@ export default function RealisationsGallery({ items: allItems }: Props) {
   const [openIdx, setOpenIdx] = useState<number | null>(null);
   const [imgIdx, setImgIdx] = useState(0);
   const [selectedService, setSelectedService] = useState<string | null>(null);
+  const { t } = useI18n();
+  const types: Record<string, string> = t.realisationTypes;
+  const FILTERS: Array<{ label: string; value: string | null }> = [
+    { label: t.gallery.all, value: null },
+    ...FILTER_VALUES.map((value) => ({ label: t.gallery.filters[value], value })),
+  ];
 
   const items = selectedService
     ? allItems.filter((item) => item.service === selectedService)
@@ -224,7 +218,7 @@ export default function RealisationsGallery({ items: allItems }: Props) {
   if (allItems.length === 0) {
     return (
       <div className="text-center py-20 text-muted">
-        <p>Les réalisations seront bientôt disponibles.</p>
+        <p>{t.gallery.empty}</p>
       </div>
     );
   }
@@ -240,7 +234,7 @@ export default function RealisationsGallery({ items: allItems }: Props) {
             const isActive = selectedService === filter.value;
             return (
               <button
-                key={filter.label}
+                key={filter.value ?? "all"}
                 onClick={() => selectFilter(filter.value)}
                 aria-pressed={isActive}
                 className={`text-sm md:text-base font-medium pb-1 cursor-pointer border-b transition-colors ${
@@ -260,7 +254,7 @@ export default function RealisationsGallery({ items: allItems }: Props) {
         <div className="max-w-7xl mx-auto px-6">
           {items.length === 0 ? (
             <div className="text-center py-20 text-muted">
-              <p>Aucune réalisation dans cette catégorie pour l&apos;instant.</p>
+              <p>{t.gallery.emptyCategory}</p>
             </div>
           ) : (
             <div className="flex flex-col gap-3">
@@ -365,7 +359,7 @@ export default function RealisationsGallery({ items: allItems }: Props) {
           <button
             onClick={close}
             className="absolute top-4 right-4 z-10 text-creme/80 hover:text-creme transition-colors p-2"
-            aria-label="Fermer"
+            aria-label={t.gallery.close}
           >
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
               <path d="M18 6 6 18M6 6l12 12" />
@@ -375,7 +369,7 @@ export default function RealisationsGallery({ items: allItems }: Props) {
           <button
             onClick={(e) => { e.stopPropagation(); prev(); }}
             className="absolute left-3 top-1/2 -translate-y-1/2 z-10 text-creme/80 hover:text-creme transition-colors p-3"
-            aria-label="Précédent"
+            aria-label={t.gallery.previous}
           >
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M15 18l-6-6 6-6" />
@@ -385,7 +379,7 @@ export default function RealisationsGallery({ items: allItems }: Props) {
           <button
             onClick={(e) => { e.stopPropagation(); next(); }}
             className="absolute right-3 top-1/2 -translate-y-1/2 z-10 text-creme/80 hover:text-creme transition-colors p-3"
-            aria-label="Suivant"
+            aria-label={t.gallery.next}
           >
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M9 18l6-6-6-6" />
@@ -396,7 +390,7 @@ export default function RealisationsGallery({ items: allItems }: Props) {
             <div className="max-w-2xl mx-auto text-center">
               {current.service && (
                 <span className="label-upper text-[9px] text-creme bg-dore/90 px-2 py-1 inline-block mb-2">
-                  {SERVICE_LABELS[current.service] ?? current.service}
+                  {types[current.service] ?? current.service}
                 </span>
               )}
               <h3 className="text-creme font-serif">{current.title}</h3>
