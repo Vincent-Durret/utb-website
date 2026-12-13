@@ -1,9 +1,12 @@
 import { SITE_URL, SITE_NAME, SITE_PHONE, SITE_EMAIL, abs } from "./site";
+import { localePath, type Locale } from "./i18n";
 
 export const ORG_ID = `${SITE_URL}/#organization`;
-export const WEBSITE_ID = `${SITE_URL}/#website`;
+/** Identifiant du site dans une langue (une entité WebSite par langue). */
+export const websiteId = (lang: Locale) => `${abs(localePath(lang, "/"))}/#website`;
 
-export function siteJsonLd() {
+/** Entreprise + site, dans la langue de la page. `description` vient du dictionnaire (meta.description). */
+export function siteJsonLd(lang: Locale, description: string) {
   return [
     {
       "@context": "https://schema.org",
@@ -13,8 +16,7 @@ export function siteJsonLd() {
       url: SITE_URL,
       logo: `${SITE_URL}/logo.png`,
       image: `${SITE_URL}/logo.png`,
-      description:
-        "Construction de terrasses en bois, terrasses sur pilotis, pergolas et abris de voiture pour particuliers, entreprises et collectivités.",
+      description,
       telephone: SITE_PHONE,
       email: SITE_EMAIL,
       address: {
@@ -39,10 +41,10 @@ export function siteJsonLd() {
     {
       "@context": "https://schema.org",
       "@type": "WebSite",
-      "@id": WEBSITE_ID,
-      url: SITE_URL,
+      "@id": websiteId(lang),
+      url: abs(localePath(lang, "/")),
       name: SITE_NAME,
-      inLanguage: "fr-FR",
+      inLanguage: lang,
       publisher: { "@id": ORG_ID },
     },
   ];
@@ -92,6 +94,7 @@ export function articleJsonLd(a: {
   path: string;
   datePublished: string;
   image?: string;
+  lang: Locale;
 }) {
   return {
     "@context": "https://schema.org",
@@ -101,7 +104,7 @@ export function articleJsonLd(a: {
     mainEntityOfPage: abs(a.path),
     datePublished: a.datePublished,
     ...(a.image ? { image: a.image } : {}),
-    inLanguage: "fr-FR",
+    inLanguage: a.lang,
     author: { "@id": ORG_ID },
     publisher: { "@id": ORG_ID },
   };

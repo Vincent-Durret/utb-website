@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { LOCALES, asLocale, localePath, pageAlternates, type Locale } from "@/lib/i18n";
 import { getDictionary } from "@/dictionaries";
 import { SITE_URL } from "@/lib/site";
+import { resolveLegacyPath } from "@/lib/redirects";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -23,7 +24,7 @@ function localizeHref(href: string | undefined, lang: Locale): string | undefine
   const internal = href.startsWith(SITE_URL) ? href.slice(SITE_URL.length) || "/" : href;
   if (!internal.startsWith("/") || internal.startsWith("//")) return href;
   if (LOCALES.some((l) => internal === `/${l}` || internal.startsWith(`/${l}/`))) return internal;
-  return localePath(lang, internal);
+  return localePath(lang, resolveLegacyPath(internal));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string; slug: string }> }): Promise<Metadata> {
@@ -59,6 +60,7 @@ export default async function ActualitePage({ params }: { params: Promise<{ lang
             description: article.excerpt,
             path: localePath(lang, `/actualites-bois/${slug}`),
             datePublished: article.publishedAt,
+            lang,
             image: article.coverImage
               ? urlFor(article.coverImage.asset).width(1200).height(630).url()
               : undefined,

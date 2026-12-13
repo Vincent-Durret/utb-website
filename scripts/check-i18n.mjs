@@ -13,7 +13,8 @@ function check(name, ok, detail = "") {
 
 async function get(path, opts = {}) {
   const res = await fetch(BASE + path, { redirect: "manual", ...opts });
-  const body = res.headers.get("content-type")?.includes("text") || res.headers.get("content-type")?.includes("json")
+  const type = res.headers.get("content-type") ?? "";
+  const body = /text|json|xml/.test(type)
     ? await res.text()
     : "";
   return { status: res.status, location: res.headers.get("location"), body };
@@ -192,7 +193,74 @@ async function sanityPages() {
   }
 }
 
-const groups = { routing, chrome, home, pages, sanityPages };
+// ── Tâche 7 : contenu Sanity traduit ──────────────────────────────────────────
+const SERVICE_SLUGS = ["terrasses-en-bois", "terrasses-sur-pilotis", "terrasses-piscines-jardins", "pergolas", "amenagements-exterieurs", "abris-de-voiture"];
+const GUIDE_SLUGS = ["terrasses-bois", "terrasses-bois-sur-pilotis", "abris-voitures-pergolas"];
+const VILLE_SLUGS = ["nice", "antibes", "cannes", "grasse", "mandelieu", "monaco", "mougins", "pegomas", "vence", "fayence", "frejus", "la-gaude"];
+async function translations() {
+  const news = await get("/actualites-bois");
+  const articles = [...new Set([...news.body.matchAll(/href="\/actualites-bois\/([^"]+)"/g)].map((m) => m[1]))];
+  check("15 articles listés", articles.length === 15, String(articles.length));
+  const paths = [
+    ...SERVICE_SLUGS.map((s) => `/services/${s}`),
+    ...GUIDE_SLUGS.map((s) => `/types_services/${s}`),
+    ...VILLE_SLUGS.map((s) => `/villes/${s}`),
+    ...articles.map((s) => `/actualites-bois/${s}`),
+    "/actualites-bois",
+    "/realisations",
+    "",
+  ];
+  for (const lang of ["en", "it"]) for (const p of paths) await noFrench(`/${lang}${p}`);
+  const it = await get("/it/villes/nice");
+  check("/it/villes/nice : titre « Nizza »", /<h1[^>]*>[^<]*Nizza/.test(it.body));
+  for (const lang of ["en", "it"]) {
+    for (const a of articles) {
+      const r = await get(`/${lang}/actualites-bois/${a}`);
+      const art = section(r.body, "article");
+      const bad = unprefixedLinks(art, lang);
+      const broken = [];
+      for (const href of [...art.matchAll(/<a\b[^>]*href="(\/[^"]*)"/g)].map((m) => m[1])) {
+        const res = await fetch(BASE + href, { redirect: "follow" });
+        if (res.status !== 200 || !new URL(res.url).pathname.startsWith(`/${lang}`)) broken.push(`${href}→${res.status} ${new URL(res.url).pathname}`);
+      }
+      check(`/${lang}/actualites-bois/${a} : liens du contenu valides et dans la langue`, !bad.length && !broken.length, [...bad, ...broken].join(" "));
+    }
+  }
+}
+
+// ── Tâche 8 : référencement multilingue ──────────────────────────────────────
+async function seo() {
+  const xml = (await get("/sitemap.xml")).body;
+  const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
+  const fr = locs.filter((p) => !/^\/(en|it)(\/|$)/.test(p));
+  check("sitemap : 43 adresses françaises", fr.length === 43, String(fr.length));
+  check("sitemap : 3 versions de chaque adresse", locs.length === fr.length * 3, `${locs.length} pour ${fr.length}`);
+  const alt = (xml.match(/<xhtml:link rel="alternate" hreflang="(fr|en|it|x-default)"/g) || []).length;
+  check("sitemap : liens hreflang fr/en/it/x-default", alt === locs.length * 4, `${alt} pour ${locs.length} entrées`);
+
+  const ld = (body) => [...body.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1]).join("");
+  const itNice = ld((await get("/it/villes/nice")).body);
+  check("JSON-LD /it/villes/nice : inLanguage it", itNice.includes('"inLanguage":"it"'));
+  check("JSON-LD /it/villes/nice : site en italien", /"url":"[^"]+\/it"/.test(itNice));
+  const enArt = ld((await get("/en/actualites-bois/les-essences-de-bois")).body);
+  check("JSON-LD article EN : inLanguage en", enArt.includes('"@type":"Article"') && enArt.includes('"inLanguage":"en"'));
+  const frHome = ld((await get("/")).body);
+  check("JSON-LD accueil FR : inLanguage fr", frHome.includes('"inLanguage":"fr"'));
+
+  const llms = (await get("/llms.txt")).body;
+  check("llms.txt : versions /en et /it", /universterrassesbois\.fr\/en\b/.test(llms) && /universterrassesbois\.fr\/it\b/.test(llms));
+
+  // Balayage : toutes les adresses EN et IT du sitemap
+  for (const p of locs.filter((p) => /^\/(en|it)(\/|$)/.test(p))) {
+    const lang = p.slice(1, 3);
+    const r = await get(p);
+    const bad = unprefixedLinks(r.body, lang);
+    const fm = frenchMarkers(r.body);
+    check(`balayage ${p}`, r.status === 200 && !bad.length && !fm.length, `${r.status} ${bad.slice(0, 3).join(" ")} ${fm.slice(0, 4).join(", ")}`);
+  }
+}
+
+const groups = { routing, chrome, home, pages, sanityPages, translations, seo };
 const only = process.argv[3];
 for (const [name, fn] of Object.entries(groups)) {
   if (only && only !== name) continue;

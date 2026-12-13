@@ -54,7 +54,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   return (
     <html lang={lang} className={`${inter.variable} ${playfair.variable} h-full`} data-scroll-behavior="smooth">
       <body className="min-h-full flex flex-col bg-creme text-noir-bois antialiased">
-        <JsonLd data={siteJsonLd()} />
+        <JsonLd data={siteJsonLd(lang, t.meta.description)} />
         <CookieConsent lang={lang} />
         <I18nProvider lang={lang} dict={t}>
           <SiteChrome lang={lang} t={t}>{children}</SiteChrome>

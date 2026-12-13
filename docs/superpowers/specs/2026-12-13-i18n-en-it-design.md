@@ -1,6 +1,6 @@
 # Site multilingue : anglais et italien — design
 
-Statut : à approuver · Date : 2026-12-13
+Statut : réalisé · Date : 2026-12-13
 
 ## Intention
 On a demandé à l'entreprise de proposer le site en anglais et en italien. Cible : anglophones et Italiens (Monaco, Sanremo, lac de Côme…) qui possèdent ou achètent un bien sur la Côte d'Azur. L'entreprise n'a pas encore réalisé de chantier en Italie, mais prévoit d'en faire : les textes traduits présentent la Côte d'Azur et Monaco comme zone d'intervention, **sans jamais dire qu'elle n'intervient pas en Italie**. La version italienne invite à la contacter pour un projet en Ligurie ou en Lombardie (« contattateci per valutare il vostro progetto »). Une zone italienne (pages villes, données SEO de zone desservie) sera ajoutée quand les premiers chantiers existeront : hors de ce chantier.

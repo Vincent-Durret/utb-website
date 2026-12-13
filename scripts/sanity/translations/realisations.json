@@ -1,0 +1,213 @@
+{
+ "_comment": "Réalisations : traduction par phrase (titres et textes alternatifs identiques d’un document à l’autre).",
+ "phrases": {
+  "Pergolas Vence": {
+   "en": "Pergolas – Vence",
+   "it": "Pergolati – Vence"
+  },
+  "Pergolas ": {
+   "en": "Pergolas",
+   "it": "Pergolati"
+  },
+  "Terrasses Cagnes-sur-Mer": {
+   "en": "Timber decks – Cagnes-sur-Mer",
+   "it": "Terrazze in legno – Cagnes-sur-Mer"
+  },
+  "Pilotis Vence": {
+   "en": "Raised deck on stilts – Vence",
+   "it": "Terrazza su palafitte – Vence"
+  },
+  "Terrasses La Gaude": {
+   "en": "Timber decks – La Gaude",
+   "it": "Terrazze in legno – La Gaude"
+  },
+  "Terrasses Grasse": {
+   "en": "Timber decks – Grasse",
+   "it": "Terrazze in legno – Grasse"
+  },
+  "Pergolas ville": {
+   "en": "Pergolas",
+   "it": "Pergolati"
+  },
+  "Pergolas amenagement exterieur": {
+   "en": "Pergola and outdoor landscaping",
+   "it": "Pergolato e sistemazione esterna"
+  },
+  "Pergolas Nice": {
+   "en": "Pergolas – Nice",
+   "it": "Pergolati – Nizza"
+  },
+  "Pergolas Antibes": {
+   "en": "Pergolas – Antibes",
+   "it": "Pergolati – Antibes"
+  },
+  "Aménagement extérieur - Mougins": {
+   "en": "Outdoor landscaping – Mougins",
+   "it": "Sistemazione esterna – Mougins"
+  },
+  "Terrasse piscine - Nice": {
+   "en": "Pool deck – Nice",
+   "it": "Bordo piscina – Nizza"
+  },
+  "Pergola / Abri voiture - Grasse": {
+   "en": "Pergola / Carport – Grasse",
+   "it": "Pergolato / Tettoia per auto – Grasse"
+  },
+  "Terrasse en bois - Alpes-Maritimes": {
+   "en": "Timber deck – Alpes-Maritimes",
+   "it": "Terrazza in legno – Alpes-Maritimes"
+  },
+  "Terrasse piscine - Cannes": {
+   "en": "Pool deck – Cannes",
+   "it": "Bordo piscina – Cannes"
+  },
+  "Terrasse en bois - Antibes": {
+   "en": "Timber deck – Antibes",
+   "it": "Terrazza in legno – Antibes"
+  },
+  "Terrasse en bois - Cannes": {
+   "en": "Timber deck – Cannes",
+   "it": "Terrazza in legno – Cannes"
+  },
+  "Terrasse en bois - Tourrettes": {
+   "en": "Timber deck – Tourrettes",
+   "it": "Terrazza in legno – Tourrettes"
+  },
+  "Terrasse en bois - Nice": {
+   "en": "Timber deck – Nice",
+   "it": "Terrazza in legno – Nizza"
+  },
+  "Terrasse piscine": {
+   "en": "Pool deck",
+   "it": "Bordo piscina"
+  },
+  "Terrasse sur pilotis - Nice": {
+   "en": "Raised deck on stilts – Nice",
+   "it": "Terrazza su palafitte – Nizza"
+  },
+  "Terrasse sur pilotis - Mougins": {
+   "en": "Raised deck on stilts – Mougins",
+   "it": "Terrazza su palafitte – Mougins"
+  },
+  "Terrasse sur pilotis - Monaco": {
+   "en": "Raised deck on stilts – Monaco",
+   "it": "Terrazza su palafitte – Monaco"
+  },
+  "Terrasse sur pilotis - Alpes-Maritimes": {
+   "en": "Raised deck on stilts – Alpes-Maritimes",
+   "it": "Terrazza su palafitte – Alpes-Maritimes"
+  },
+  "Aménagement extérieur - Nice": {
+   "en": "Outdoor landscaping – Nice",
+   "it": "Sistemazione esterna – Nizza"
+  },
+  "Aménagement extérieur - Cannes": {
+   "en": "Outdoor landscaping – Cannes",
+   "it": "Sistemazione esterna – Cannes"
+  },
+  "Aménagement extérieur - Biot": {
+   "en": "Outdoor landscaping – Biot",
+   "it": "Sistemazione esterna – Biot"
+  },
+  "Terrasse en bois - Biot": {
+   "en": "Timber deck – Biot",
+   "it": "Terrazza in legno – Biot"
+  },
+  "Aménagement extérieur - Monaco": {
+   "en": "Outdoor landscaping – Monaco",
+   "it": "Sistemazione esterna – Monaco"
+  },
+  "Aménagement extérieur - Mandelieu": {
+   "en": "Outdoor landscaping – Mandelieu",
+   "it": "Sistemazione esterna – Mandelieu"
+  },
+  "Aménagement extérieur - Valbonne": {
+   "en": "Outdoor landscaping – Valbonne",
+   "it": "Sistemazione esterna – Valbonne"
+  },
+  "Terrasse en bois - Côte d'Azur": {
+   "en": "Timber deck – French Riviera",
+   "it": "Terrazza in legno – Costa Azzurra"
+  },
+  "Terrasse piscine - Mandelieu": {
+   "en": "Pool deck – Mandelieu",
+   "it": "Bordo piscina – Mandelieu"
+  },
+  "Aménagement extérieur - Grasse": {
+   "en": "Outdoor landscaping – Grasse",
+   "it": "Sistemazione esterna – Grasse"
+  },
+  "Aménagement extérieur - Antibes": {
+   "en": "Outdoor landscaping – Antibes",
+   "it": "Sistemazione esterna – Antibes"
+  },
+  "Terrasse sur pilotis - Antibes": {
+   "en": "Raised deck on stilts – Antibes",
+   "it": "Terrazza su palafitte – Antibes"
+  },
+  "Terrasse sur pilotis - Mandelieu": {
+   "en": "Raised deck on stilts – Mandelieu",
+   "it": "Terrazza su palafitte – Mandelieu"
+  },
+  "Pergolas bois Nice 06": {
+   "en": "Timber pergola, Nice (06)",
+   "it": "Pergolato in legno, Nizza (06)"
+  },
+  "Pergola / Abri voiture - L'Escarène": {
+   "en": "Pergola / Carport – L'Escarène",
+   "it": "Pergolato / Tettoia per auto – L'Escarène"
+  },
+  "Terrasse piscine - Alpes-Maritimes": {
+   "en": "Pool deck – Alpes-Maritimes",
+   "it": "Bordo piscina – Alpes-Maritimes"
+  },
+  "Terrasse piscine - Grasse": {
+   "en": "Pool deck – Grasse",
+   "it": "Bordo piscina – Grasse"
+  },
+  "Terrasse sur pilotis - Fréjus": {
+   "en": "Raised deck on stilts – Fréjus",
+   "it": "Terrazza su palafitte – Fréjus"
+  },
+  "Terrasse en bois - Villeneuve-Loubet": {
+   "en": "Timber deck – Villeneuve-Loubet",
+   "it": "Terrazza in legno – Villeneuve-Loubet"
+  },
+  "Pergola / Abri voiture - Nice": {
+   "en": "Pergola / Carport – Nice",
+   "it": "Pergolato / Tettoia per auto – Nizza"
+  },
+  "Terrasse en bois - Monaco": {
+   "en": "Timber deck – Monaco",
+   "it": "Terrazza in legno – Monaco"
+  },
+  "Terrasse en bois - La Gaude": {
+   "en": "Timber deck – La Gaude",
+   "it": "Terrazza in legno – La Gaude"
+  },
+  "Terrasse piscine - Antibes": {
+   "en": "Pool deck – Antibes",
+   "it": "Bordo piscina – Antibes"
+  },
+  "Terrasse piscine - Côte d'Azur": {
+   "en": "Pool deck – French Riviera",
+   "it": "Bordo piscina – Costa Azzurra"
+  },
+  "Terrasse en bois - Cagnes-sur-Mer": {
+   "en": "Timber deck – Cagnes-sur-Mer",
+   "it": "Terrazza in legno – Cagnes-sur-Mer"
+  },
+  "Terrasse piscine - Mougins": {
+   "en": "Pool deck – Mougins",
+   "it": "Bordo piscina – Mougins"
+  },
+  "Aménagement extérieur - Alpes-Maritimes": {
+   "en": "Outdoor landscaping – Alpes-Maritimes",
+   "it": "Sistemazione esterna – Alpes-Maritimes"
+  },
+  "Pergola / Abri voiture - Alpes-Maritimes": {
+   "en": "Pergola / Carport – Alpes-Maritimes",
+   "it": "Pergolato / Tettoia per auto – Alpes-Maritimes"
+  }
+ }
+}
