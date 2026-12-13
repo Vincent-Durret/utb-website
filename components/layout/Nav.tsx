@@ -184,7 +184,7 @@ export default function Nav() {
           <Link href={href("/realisations")} className="label-upper text-noir-bois hover:text-brun">{t.nav.realisations}</Link>
           <Link href={href("/actualites-bois")} className="label-upper text-noir-bois hover:text-brun">{t.nav.news}</Link>
           <Link href={href("/a-propos")} className="label-upper text-noir-bois hover:text-brun">{t.nav.about}</Link>
-          <LangSwitcher className="-ml-1" />
+          <LangSwitcher variant="inline" />
           <Link href={href("/contact")} className="btn btn-primary">
             {t.common.freeQuote}
           </Link>
